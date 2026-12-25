@@ -1,0 +1,32 @@
+import HypeMuse
+import UIKit
+import XCTest
+
+final class BadgeTests: XCTestCase {
+  func testCodes() throws {
+    let code = "https://hype-muse.com/download/?action=connect-device&mac=abcdef012345"
+    XCTAssertEqual(BadgeClient.address(code), "AB:CD:EF:01:23:45")
+    XCTAssertNil(BadgeClient.address(code + "&mac=abcdef012345"))
+    XCTAssertNil(BadgeClient.address(code.replacingOccurrences(of: ".com", with: ".com.example")))
+    XCTAssertTrue(
+      try BadgeClient.product(partner: "studio_1").absoluteString.contains("utm_source=studio_1"))
+    XCTAssertThrowsError(try BadgeClient.product(partner: "user@example.com"))
+  }
+  func testJPEG() throws {
+    let fmt = UIGraphicsImageRendererFormat()
+    fmt.scale = 1
+    let image = UIGraphicsImageRenderer(size: CGSize(width: 900, height: 300), format: fmt).image {
+      renderer in
+      UIColor.red.setFill()
+      renderer.fill(CGRect(x: 0, y: 0, width: 900, height: 300))
+      UIColor.green.setFill()
+      renderer.fill(CGRect(x: 300, y: 0, width: 300, height: 300))
+    }
+    let data = try BadgePhoto.prepare(XCTUnwrap(image.pngData()))
+    let decoded = try XCTUnwrap(UIImage(data: data)?.cgImage)
+    XCTAssertEqual(decoded.width, 360)
+    XCTAssertEqual(decoded.height, 360)
+    XCTAssertTrue(HMBTransport.validPhoto(data))
+    XCTAssertThrowsError(try BadgePhoto.prepare(Data([1, 2, 3])))
+  }
+}

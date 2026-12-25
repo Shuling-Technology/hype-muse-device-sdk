@@ -180,4 +180,72 @@ void main() {
       expect(device.busy, isFalse);
     });
   }
+
+  test(
+    'one verified connection can save twice until explicitly closed',
+    () async {
+      final artwork = await BadgeArtwork.prepare(bytes);
+      final calls = <String>[];
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call.method);
+        if (call.method == 'connect') {
+          await emit('onConnectionStateChanged', {
+            'address': 'ios-badge-uuid',
+            'requested': address,
+            'status': 2,
+            'name': 'Hypemuse',
+          });
+        }
+        return true;
+      });
+      final session = await device.connect(target);
+      expect(session.connected, isTrue);
+      expect(session.name, 'Hypemuse');
+      await session.send(artwork);
+      await session.send(artwork);
+      expect(calls, ['connect', 'sendPhoto', 'sendPhoto']);
+      expect(session.connected, isTrue);
+      await session.disconnect();
+      await session.disconnect();
+      expect(calls.last, 'disconnect');
+      expect(calls.length, 4);
+      expect(device.busy, isFalse);
+      await expectLater(
+        session.send(artwork),
+        throwsA(isA<PlatformException>()),
+      );
+    },
+  );
+  test(
+    'a remote disconnect invalidates an idle session and allows reconnect',
+    () async {
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'connect') await notifyReady();
+        return true;
+      });
+      final session = await device.connect(target);
+      await emit('onConnectionStateChanged', {'status': 0});
+      await session.disconnected;
+      expect(session.connected, isFalse);
+      await session.disconnect();
+      final second = await device.connect(target);
+      expect(second.connected, isTrue);
+      await second.disconnect();
+    },
+  );
+  test('a second write cannot start until the first returns', () async {
+    final ack = Completer<bool>();
+    final art = await BadgeArtwork.prepare(bytes);
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'connect') await notifyReady();
+      if (call.method == 'sendPhoto') return ack.future;
+      return true;
+    });
+    final session = await device.connect(target);
+    final first = session.send(art);
+    await expectLater(session.send(art), throwsA(isA<PlatformException>()));
+    ack.complete(true);
+    await first;
+    await session.disconnect();
+  });
 }

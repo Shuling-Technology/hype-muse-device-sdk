@@ -1,0 +1,16 @@
+PODS:
+  - HypeMuse (0.2.0)
+
+DEPENDENCIES:
+  - HypeMuse (from `..`)
+
+EXTERNAL SOURCES:
+  HypeMuse:
+    :path: ".."
+
+SPEC CHECKSUMS:
+  HypeMuse: a9e95e29016db516bdb75324b22ebfe627e4890c
+
+PODFILE CHECKSUM: 6f89bb8939ce9cd3eb292cb4b58e7827a6145ff4
+
+COCOAPODS: 1.17.0

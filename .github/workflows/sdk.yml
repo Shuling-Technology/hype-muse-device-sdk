@@ -1,8 +1,8 @@
 name: Badge SDK
 on:
   push:
-    branches: [main]
-    paths-ignore: ['**.md', 'docs/**']
+    branches: [main, feature/native-device-sdks]
+    paths-ignore: ['**.md', 'docs/**', 'react-native/**', 'ios/Native/**', 'ios/Sample/**', '.github/workflows/native.yml']
   pull_request:
   workflow_dispatch:
 permissions:

@@ -1,6 +1,6 @@
 PODS:
   - Flutter (1.0.0)
-  - hype_muse_device (0.1.0):
+  - hype_muse_device (0.2.0):
     - Flutter
 
 DEPENDENCIES:
@@ -15,7 +15,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
-  hype_muse_device: 538193a605798a177262b636869ac287fb9ebb41
+  hype_muse_device: 52617db8a98e64863aa4ee17cd27de78b80df520
 
 PODFILE CHECKSUM: 53a6aebc29ccee84c41f92f409fc20cd4ca011f1
 
