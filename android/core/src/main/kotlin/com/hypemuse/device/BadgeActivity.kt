@@ -24,7 +24,8 @@ import java.util.concurrent.Executors
 class BadgeActivity : ComponentActivity() {
     companion object {
         private var staged: Pair<String, ByteArray>? = null
-        private var visible = false
+        var visible = false
+            private set
 
         @JvmStatic @JvmOverloads fun open(activity: Activity, image: ByteArray? = null, partner: String? = null) {
             BadgeClient.product(partner)

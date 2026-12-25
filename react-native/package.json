@@ -1,0 +1,12 @@
+{
+  "name": "@hypemuse/device",
+  "version": "0.2.0",
+  "description": "React Native Device screen and local Hype Muse badge transfers",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "files": ["src", "ios", "android/src", "android/build.gradle", "react-native.config.js", "HypeMuseReactNative.podspec"],
+  "peerDependencies": { "react": ">=19.1.0", "react-native": "0.81.x" },
+  "scripts": { "test": "node --test test/*.test.js" }
+}
