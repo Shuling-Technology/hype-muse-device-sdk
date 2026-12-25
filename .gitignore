@@ -18,3 +18,7 @@
 **/.env*
 /pubspec.lock
 /coverage/
+**/node_modules/
+**/.kotlin/
+**/dist/
+*.xcuserstate

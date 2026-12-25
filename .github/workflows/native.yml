@@ -1,0 +1,32 @@
+name: Android SDK
+on:
+  push:
+    branches: [main, feature/native-device-sdks]
+    paths: ['android/**', 'react-native/android/**', '.github/workflows/native.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kotlin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Gradle
+        run: |
+          url=https://services.gradle.org/distributions/gradle-8.13-bin.zip
+          curl -fsSL --retry 3 "$url" -o "$RUNNER_TEMP/gradle.zip"
+          echo "$(curl -fsSL --retry 3 "$url.sha256")  $RUNNER_TEMP/gradle.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gradle-8.13/bin" >> "$GITHUB_PATH"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+      - name: Build the independent host and run Android tests
+        working-directory: android
+        run: gradle --no-daemon :demo:assembleDebug :hypeMuseCore:testDebugUnitTest
+      - name: Compile React Native adapter
+        if: hashFiles('react-native/android/build.gradle') != ''
+        working-directory: android
+        run: gradle --no-daemon :badgeReact:assembleDebug

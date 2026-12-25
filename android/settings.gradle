@@ -1,0 +1,10 @@
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+rootProject.name = 'BadgeNative'
+include ':hypeMuseCore', ':demo'
+project(':hypeMuseCore').projectDir = file('core')
+if (file('../react-native/android/build.gradle').isFile()) {
+    include ':badgeReact'
+    project(':badgeReact').projectDir = file('../react-native/android')
+}
+
+rootProject.buildFileName = 'native.gradle'
