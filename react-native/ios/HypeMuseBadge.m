@@ -1,7 +1,6 @@
 #import <React/RCTBridgeModule.h>
-#import <React/RCTInvalidating.h>
 
-@interface RCT_EXTERN_MODULE(HypeMuseBadge, NSObject <RCTInvalidating>)
+@interface RCT_EXTERN_MODULE(HypeMuseBadge, NSObject)
 RCT_EXTERN_METHOD(open:(NSString * _Nullable)image
                   partner:(NSString * _Nullable)partner
                   resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject)
