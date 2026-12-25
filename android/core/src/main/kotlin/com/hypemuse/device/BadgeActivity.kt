@@ -77,8 +77,8 @@ class BadgeActivity : ComponentActivity() {
         if (uri != null) add { readLocal(uri) }
     }
 
-    override fun onCreate(state: Bundle?) {
-        super.onCreate(state)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         if (client.state != BadgeClient.State.IDLE) { finish(); return }
         ownsSession = true
         visible = true

@@ -27,13 +27,14 @@ class BadgeTest {
     @Test fun jpegOutput() {
         val bytes = ByteArrayOutputStream()
         val source = Bitmap.createBitmap(800,400,Bitmap.Config.ARGB_8888)
-        source.eraseColor(Color.RED)
+        source.eraseColor(Color.BLUE)
+        android.graphics.Canvas(source).drawRect(200f,0f,600f,400f,android.graphics.Paint().apply { color = Color.RED })
         source.compress(Bitmap.CompressFormat.PNG,100,bytes)
         val jpeg = BadgePhoto.prepare(bytes.toByteArray())
         val bitmap = BitmapFactory.decodeByteArray(jpeg,0,jpeg.size)
         assertEquals(360,bitmap.width)
         assertEquals(360,bitmap.height)
-        assertTrue(Color.red(bitmap.getPixel(180,180))>220)
+        for (x in listOf(5,180,354)) assertTrue("crop at $x", Color.red(bitmap.getPixel(x,180))>220)
         assertTrue(runCatching { BadgePhoto.prepare(byteArrayOf(1,2)) }.isFailure)
     }
 }
