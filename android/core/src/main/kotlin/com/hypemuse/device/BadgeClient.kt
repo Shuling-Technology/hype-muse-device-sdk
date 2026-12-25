@@ -86,7 +86,14 @@ class BadgeClient private constructor(private val app: Context) {
     private var activeSession = 0L
 
     /** Encoded local JPEG/PNG. Decoding and cropping run off the main thread. */
-    fun send(image: ByteArray, complete: (BadgeException?) -> Unit) {
+    fun send(image: ByteArray, complete: (BadgeException?) -> Unit) =
+        write(image, false, complete)
+
+    // The Device gallery holds the normalized JPEG. Preserve the exact preview bytes.
+    internal fun sendPrepared(jpeg: ByteArray, complete: (BadgeException?) -> Unit) =
+        write(jpeg, true, complete)
+
+    private fun write(image: ByteArray, prepared: Boolean, complete: (BadgeException?) -> Unit) {
         checkMain()
         if (state != State.READY) return complete(BadgeException("NOT_READY", "Connect or finish the current transfer first."))
         if (image.isEmpty() || image.size > BadgePhoto.MAX_BYTES)
@@ -98,7 +105,7 @@ class BadgeClient private constructor(private val app: Context) {
         main.postDelayed(deadline, 120000)
         onChange?.invoke(state, 0.0)
         worker.execute {
-            val encoded = try { BadgePhoto.prepare(input) } catch (_: Exception) { null }
+            val encoded = try { if (prepared) input else BadgePhoto.prepare(input) } catch (_: Exception) { null }
             main.post {
                 if (sequence != token) return@post
                 if (encoded == null) {

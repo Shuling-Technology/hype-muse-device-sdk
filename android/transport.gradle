@@ -1,11 +1,13 @@
 // The host resolves transitive AARs too. Restrict this local repository
 // to the six fixed coordinates shipped with this plugin.
 def badgeVendor = file(project.ext.badgeMavenPath)
-rootProject.allprojects {
-    repositories {
-        maven {
-            url = badgeVendor.toURI()
-            content { includeGroup 'com.hypemuse.jl' }
+if (!project.hasProperty('hypeMuseRepositoriesInSettings')) {
+    rootProject.allprojects {
+        repositories {
+            maven {
+                url = badgeVendor.toURI()
+                content { includeGroup 'com.hypemuse.jl' }
+            }
         }
     }
 }

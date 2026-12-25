@@ -152,12 +152,21 @@ public final class BadgeClient: ObservableObject {
 
   /// Sends one still and returns only after a write acknowledgement.
   public func send(_ data: Data) async throws {
+    try await write(data, prepared: false)
+  }
+
+  // The gallery has already normalized and previewed this JPEG.
+  func sendPrepared(_ jpeg: Data) async throws {
+    try await write(jpeg, prepared: true)
+  }
+
+  private func write(_ data: Data, prepared: Bool) async throws {
     guard state == .ready, driver != nil else {
       throw BadgeError("NOT_READY", "Connect a badge first.")
     }
     try await perform(.writing, seconds: 120) { token in
       DispatchQueue.global(qos: .userInitiated).async { [weak self] in
-        let encoded = Result { try BadgePhoto.prepare(data) }
+        let encoded = Result { prepared ? data : try BadgePhoto.prepare(data) }
         DispatchQueue.main.async { [weak self] in
           guard let self = self, self.operation == token, let transport = self.driver else {
             return

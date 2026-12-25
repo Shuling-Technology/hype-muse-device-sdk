@@ -3,6 +3,20 @@ import UIKit
 import XCTest
 
 final class BadgeTests: XCTestCase {
+  @MainActor func testHeadlessRefusesUnpairedWrites() async {
+    let client = BadgeClient.shared
+    do {
+      try await client.connect("https://example.net")
+      XCTFail("Unexpected connection")
+    } catch { XCTAssertEqual((error as? BadgeError)?.code, "BAD_TARGET") }
+    do {
+      try await client.send(Data([0]))
+      XCTFail("Unexpected write")
+    } catch { XCTAssertEqual((error as? BadgeError)?.code, "NOT_READY") }
+    client.disconnect()
+    XCTAssertEqual(client.state, .idle)
+  }
+
   func testCodes() throws {
     let code = "https://hype-muse.com/download/?action=connect-device&mac=abcdef012345"
     XCTAssertEqual(BadgeClient.address(code), "AB:CD:EF:01:23:45")

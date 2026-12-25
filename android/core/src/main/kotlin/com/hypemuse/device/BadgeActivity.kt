@@ -242,7 +242,7 @@ class BadgeActivity : ComponentActivity() {
 
     private fun send(data: ByteArray) {
         expand(false)
-        client.send(data){ error ->
+        client.sendPrepared(data){ error ->
             if(error==null){ saved=data;render() }
             else toast(error.message)
         }

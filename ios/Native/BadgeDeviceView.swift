@@ -107,7 +107,7 @@ private enum Panel: String, Identifiable {
       if let image = image { add(image) }
     }
     .onChange(of: client.state) { state in
-      if state == .idle { saved = nil }
+      if state == .idle { saved = nil; ownsSession = false }
     }
     .onDisappear {
       transfer?.cancel()
@@ -273,9 +273,14 @@ private enum Panel: String, Identifiable {
     selected = nil
     pendingCode = nil
     expanded = false
+    guard client.state == .idle else {
+      error = "Close the other Device session first."
+      return
+    }
     ownsSession = true
     transfer = Task {
       do {
+        try Task.checkCancellation()
         try await client.connect(code)
         if let piece = piece { send(piece) }
       } catch { self.error = error.localizedDescription }
@@ -285,7 +290,8 @@ private enum Panel: String, Identifiable {
     expanded = false
     transfer = Task {
       do {
-        try await client.send(piece.bytes)
+        try Task.checkCancellation()
+        try await client.sendPrepared(piece.bytes)
         if client.state == .ready { saved = piece }
       } catch { self.error = error.localizedDescription }
     }

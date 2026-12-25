@@ -24,6 +24,16 @@ class BadgeTest {
         assertTrue(runCatching { BadgeClient.product("a@b") }.isFailure)
     }
 
+    @Test fun invalidSessionNeverReportsSuccess() {
+        val client = BadgeClient.shared(org.robolectric.RuntimeEnvironment.getApplication())
+        val errors = mutableListOf<String?>()
+        client.connect("https://example.net") { errors.add(it?.code) }
+        client.send(byteArrayOf(1)) { errors.add(it?.code) }
+        client.disconnect()
+        assertEquals(listOf("BAD_TARGET", "NOT_READY"), errors)
+        assertEquals(BadgeClient.State.IDLE, client.state)
+    }
+
     @Test fun jpegOutput() {
         val bytes = ByteArrayOutputStream()
         val source = Bitmap.createBitmap(800,400,Bitmap.Config.ARGB_8888)
