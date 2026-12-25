@@ -1,0 +1,7 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.hypemuse.jl</groupId>
+  <artifactId>bmpconvert</artifactId>
+  <version>1.6.0-10605</version>
+  <packaging>aar</packaging>
+</project>

@@ -1,0 +1,19 @@
+name: badge_demo
+description: Hype Muse Pixel Badge integration sample.
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  hype_muse_device:
+    path: ../
+  image_picker: ^1.2.4
+  mobile_scanner: ^7.5.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true

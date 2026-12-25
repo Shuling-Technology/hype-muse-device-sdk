@@ -1,0 +1,7 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.hypemuse.jl</groupId>
+  <artifactId>jl-component-lib</artifactId>
+  <version>1.4.0-10400</version>
+  <packaging>aar</packaging>
+</project>

@@ -1,0 +1,7 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.hypemuse.jl</groupId>
+  <artifactId>jl_bluetooth_connect</artifactId>
+  <version>2.0.0-10703</version>
+  <packaging>aar</packaging>
+</project>

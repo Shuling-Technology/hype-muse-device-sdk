@@ -1,0 +1,26 @@
+name: hype_muse_device
+version: 0.1.0
+description: Local artwork preparation and Bluetooth delivery to a Hype Muse Pixel Badge.
+publish_to: none
+repository: https://github.com/Shuling-Technology/hype-muse-device-sdk
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+  flutter: ">=3.35.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  image: ^4.3.0
+  permission_handler: ">=11.4.0 <13.0.0"
+  url_launcher: ^6.3.2
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.hypemuse.device
+        pluginClass: HypeMuseDevicePlugin
+      ios:
+        pluginClass: HypeMuseDevicePlugin

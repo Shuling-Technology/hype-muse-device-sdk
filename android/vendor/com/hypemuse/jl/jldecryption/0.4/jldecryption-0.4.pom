@@ -1,0 +1,7 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.hypemuse.jl</groupId>
+  <artifactId>jldecryption</artifactId>
+  <version>0.4</version>
+  <packaging>aar</packaging>
+</project>
