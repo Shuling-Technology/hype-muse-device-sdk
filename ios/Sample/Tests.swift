@@ -17,6 +17,20 @@ final class BadgeTests: XCTestCase {
     XCTAssertEqual(client.state, .idle)
   }
 
+  func testLocalizedScreenResources() {
+    for id in ["en","en_GB","zh_CN","zh_Hant","ja","ko","de","it","pt_BR","fr","es","ar","bn","hi","ru","id","vi","th","tr"] {
+      XCTAssertFalse(BadgeText.lookup("connect", locale: Locale(identifier: id)).isEmpty)
+      XCTAssertNotEqual(BadgeText.lookup("connect", locale: Locale(identifier: id)), "connect")
+      if !id.hasPrefix("en") {
+        XCTAssertNotEqual(BadgeText.lookup("device", locale: Locale(identifier: id)), "Device", id)
+      }
+    }
+    XCTAssertEqual(BadgeText.lookup("connect", locale: Locale(identifier: "zh_TW")), "連線")
+    XCTAssertEqual(BadgeText.lookup("connect", locale: Locale(identifier: "cmn")), "连接")
+    XCTAssertEqual(BadgeText.lookup("device", locale: Locale(identifier: "xx")), "Device")
+    XCTAssertEqual(BadgeText.lookup("saved", locale: Locale(identifier: "ja_JP")), "バッジに保存しました")
+  }
+
   func testCodes() throws {
     let code = "https://hype-muse.com/download/?action=connect-device&mac=abcdef012345"
     XCTAssertEqual(BadgeClient.address(code), "AB:CD:EF:01:23:45")

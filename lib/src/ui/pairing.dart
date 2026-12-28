@@ -1,3 +1,4 @@
+import '../strings.dart';
 import 'package:flutter/material.dart';
 import '../badge.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -27,7 +28,7 @@ class _PairBadgeState extends State<PairBadge> {
   void _submit() {
     final address = BadgeAddress.parse(_address.text);
     if (address == null) {
-      setState(() => _error = 'Enter the 12 hexadecimal digits on your badge.');
+      setState(() => _error = context.badge('enter'));
       return;
     }
     _close(address);
@@ -39,7 +40,7 @@ class _PairBadgeState extends State<PairBadge> {
     appBar: AppBar(
       backgroundColor: Colors.transparent,
       title: Text(
-        _manual ? 'Badge address' : 'Scan Device QR Code',
+        _manual ? context.badge('address') : context.badge('scan'),
         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
       ),
       centerTitle: true,
@@ -51,13 +52,14 @@ class _PairBadgeState extends State<PairBadge> {
               padding: const EdgeInsets.all(24),
               children: [
                 TextField(
+                  textDirection: TextDirection.ltr,
                   controller: _address,
                   autofocus: true,
                   autocorrect: false,
                   enableSuggestions: false,
                   textCapitalization: TextCapitalization.characters,
                   decoration: InputDecoration(
-                    labelText: 'Badge address',
+                    labelText: context.badge('address'),
                     hintText: 'AA:BB:CC:DD:EE:FF',
                     border: const OutlineInputBorder(),
                     errorText: _error,
@@ -66,10 +68,13 @@ class _PairBadgeState extends State<PairBadge> {
                   onSubmitted: (_) => _submit(),
                 ),
                 const SizedBox(height: 22),
-                FilledButton(onPressed: _submit, child: const Text('Connect')),
+                FilledButton(
+                  onPressed: _submit,
+                  child: Text(context.badge('connect')),
+                ),
                 TextButton(
                   onPressed: () => setState(() => _manual = false),
-                  child: const Text('Scan QR code'),
+                  child: Text(context.badge('scan')),
                 ),
               ],
             )
@@ -93,9 +98,9 @@ class _PairBadgeState extends State<PairBadge> {
                             }
                           }
                         },
-                        errorBuilder: (_, _) => const Center(
+                        errorBuilder: (_, _) => Center(
                           child: Text(
-                            'Camera unavailable. Enter the address instead.',
+                            context.badge('camera'),
                             textAlign: TextAlign.center,
                           ),
                         ),
@@ -122,16 +127,16 @@ class _PairBadgeState extends State<PairBadge> {
                     ],
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(20, 18, 20, 8),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
                   child: Text(
-                    'Point your camera at the QR code on your device',
+                    context.badge('point'),
                     textAlign: TextAlign.center,
                   ),
                 ),
                 TextButton(
                   onPressed: () => setState(() => _manual = true),
-                  child: const Text('Enter address manually'),
+                  child: Text(context.badge('manual')),
                 ),
               ],
             ),

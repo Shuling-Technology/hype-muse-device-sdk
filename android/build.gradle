@@ -1,5 +1,5 @@
 group = 'com.hypemuse.device'
-version = '0.2.0'
+version = '0.2.1'
 apply plugin: 'com.android.library'
 
 ext.badgeMavenPath = 'vendor'

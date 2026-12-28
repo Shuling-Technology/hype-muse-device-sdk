@@ -1,3 +1,4 @@
+import 'strings.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -57,16 +58,14 @@ class _PanelState extends State<_Panel> {
       if (!mounted || code == null) return;
       final mac = BadgeAddress.parse(code);
       if (mac == null) {
-        setState(
-          () => _message = 'Scan a Pixel Badge code or enter its address.',
-        );
+        setState(() => _message = context.badge('enter'));
         return;
       }
       _address.text = mac.value;
       setState(() => _message = null);
     } catch (_) {
       if (mounted) {
-        setState(() => _message = 'Enter the address on your badge.');
+        setState(() => _message = context.badge('enter'));
       }
     }
   }
@@ -79,10 +78,7 @@ class _PanelState extends State<_Panel> {
       // Keep the device controls available if there is no browser.
     }
     if (!opened && mounted) {
-      setState(
-        () =>
-            _message = 'Visit hype-muse.com/product/pixel-badge/ when online.',
-      );
+      setState(() => _message = context.badge('offline'));
     }
   }
 
@@ -90,15 +86,13 @@ class _PanelState extends State<_Panel> {
     if (_busy) return;
     final target = BadgeAddress.parse(_address.text);
     if (target == null) {
-      setState(
-        () => _message = 'Enter the 12 hexadecimal digits on your badge.',
-      );
+      setState(() => _message = context.badge('enter'));
       return;
     }
     FocusScope.of(context).unfocus();
     setState(() {
       _busy = true;
-      _message = 'Connecting to badge…';
+      _message = context.badge('connecting');
       _fraction = null;
     });
     try {
@@ -109,19 +103,23 @@ class _PanelState extends State<_Panel> {
           if (!mounted || stage != BadgeStage.writing) return;
           setState(() {
             _fraction = progress;
-            _message = 'Sending artwork · ${(progress * 100).floor()}%';
+            _message =
+                "${context.badge('sending').replaceFirst('…', '')} · ${(progress * 100).floor()}%";
           });
         },
       );
       if (!mounted) return;
       _saved = true;
-      _message = 'Saved to your badge';
+      _message = context.badge('saved');
     } on TimeoutException {
-      _message = 'No confirmation received. Check the badge before retrying.';
+      if (!mounted) return;
+      _message = context.badge('noAck');
     } on PlatformException catch (error) {
-      _message = error.message ?? 'Check Bluetooth and try again.';
+      if (!mounted) return;
+      _message = context.badge(badgeErrorKey(error.code));
     } catch (_) {
-      _message = 'Cannot reach the badge. Check Bluetooth and try again.';
+      if (!mounted) return;
+      _message = context.badge('retry');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -157,7 +155,7 @@ class _PanelState extends State<_Panel> {
                 IconButton(
                   onPressed: _busy ? null : close,
                   icon: const Icon(Icons.close),
-                  tooltip: 'Close',
+                  tooltip: context.badge('close'),
                 ),
               ],
             ),
@@ -169,13 +167,14 @@ class _PanelState extends State<_Panel> {
                   width: 188,
                   height: 188,
                   fit: BoxFit.cover,
-                  semanticLabel: 'Preview of your artwork on the round display',
+                  semanticLabel: context.badge('preview'),
                 ),
               ),
             ),
             const SizedBox(height: 20),
             if (!_saved)
               TextField(
+                textDirection: TextDirection.ltr,
                 controller: _address,
                 enabled: !_busy,
                 autocorrect: false,
@@ -184,7 +183,7 @@ class _PanelState extends State<_Panel> {
                 maxLength: 1024,
                 decoration: InputDecoration(
                   counterText: '',
-                  labelText: 'Badge address',
+                  labelText: context.badge('address'),
                   hintText: 'AA:BB:CC:DD:EE:FF',
                   border: const OutlineInputBorder(),
                   suffixIcon: widget.scan == null
@@ -192,7 +191,7 @@ class _PanelState extends State<_Panel> {
                       : IconButton(
                           onPressed: _busy ? null : _scan,
                           icon: const Icon(Icons.qr_code_scanner),
-                          tooltip: 'Scan device QR code',
+                          tooltip: context.badge('scan'),
                         ),
                 ),
               ),
@@ -208,13 +207,12 @@ class _PanelState extends State<_Panel> {
               ),
             FilledButton(
               onPressed: _busy ? null : (_saved ? close : _send),
-              child: Text(_saved ? 'Done' : 'Connect & send'),
+              child: Text(
+                _saved ? context.badge('done') : context.badge('both'),
+              ),
             ),
             if (!_busy && !_saved)
-              TextButton(
-                onPressed: _buy,
-                child: const Text('Get a Pixel Badge ↗'),
-              ),
+              TextButton(onPressed: _buy, child: Text(context.badge('buy'))),
           ],
         ),
       ),

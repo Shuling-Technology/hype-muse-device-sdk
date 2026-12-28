@@ -2,7 +2,7 @@ name: Android SDK
 on:
   push:
     branches: [main, feature/native-device-sdks]
-    paths: ['android/**', 'react-native/**', '.github/workflows/native.yml']
+    paths: ['android/**', 'react-native/**', 'localization/**', 'tool/localize.js', '.github/workflows/native.yml']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -15,6 +15,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Verify the offline catalogs and empty demo gallery
+        run: |
+          node tool/localize.js --check
+          test -z "$(git ls-files example/assets/gallery/)"
       - name: Check the React Native JavaScript API
         run: node --test react-native/test/*.test.js
       - name: Gradle

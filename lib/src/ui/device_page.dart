@@ -1,3 +1,4 @@
+import '../strings.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -52,7 +53,7 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
       final item = Artwork.memory(await BadgeArtwork.prepare(data));
       if (mounted) setState(() => _art.insert(0, item));
     } on Exception {
-      _notice("Choose a local JPEG or PNG under 32 MiB.");
+      if (mounted) _notice(context.badge('photo'));
     }
   }
 
@@ -65,7 +66,7 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
         () => _art.insertAll(0, imports.where((e) => !paths.contains(e.path))),
       );
     } on Exception {
-      // Bundled examples remain available if app storage is unavailable.
+      // The host can still supply an image when local storage is unavailable.
     }
   }
 
@@ -86,16 +87,15 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
   }
 
   void _error(Object error) {
-    if (error is PlatformException && error.message != null) {
-      _notice(error.message!);
+    if (!mounted) return;
+    if (error is PlatformException) {
+      if (mounted) _notice(context.badge(badgeErrorKey(error.code)));
     } else if (error is TimeoutException) {
       _notice(
-        _progress == null
-            ? 'Connection timed out. Check Bluetooth and try again.'
-            : 'No confirmation received. Check the badge before retrying.',
+        _progress == null ? context.badge('retry') : context.badge('noAck'),
       );
     } else {
-      _notice('Check your badge and try again.');
+      if (mounted) _notice(context.badge('retry'));
     }
   }
 
@@ -110,7 +110,7 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
     } on Exception {
       /* Handled below. */
     }
-    _notice('Visit hype-muse.com/product/pixel-badge/ when online.');
+    if (mounted) _notice(context.badge('offline'));
   }
 
   Future<void> _add() async {
@@ -121,10 +121,10 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
       if (!mounted || item == null) return;
       setState(() => _art.insert(0, item));
       if (_scroll.hasClients) _scroll.jumpTo(0);
-    } on FormatException catch (error) {
-      _notice(error.message);
+    } on FormatException {
+      if (mounted) _notice(context.badge('photo'));
     } on Exception {
-      _notice('Could not import this photo. Choose one saved on this phone.');
+      if (mounted) _notice(context.badge('photo'));
     } finally {
       if (mounted) setState(() => _picking = false);
     }
@@ -135,18 +135,16 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
-        title: const Text('Remove from Badge Demo?'),
-        content: const Text(
-          'The original photo and any copies on your badge will stay in place.',
-        ),
+        title: Text(context.badge('removeTitle')),
+        content: Text(context.badge('original')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialog),
-            child: const Text('Cancel'),
+            child: Text(context.badge('cancel')),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialog, true),
-            child: const Text('Remove'),
+            child: Text(context.badge('remove')),
           ),
         ],
       ),
@@ -156,7 +154,7 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
       await item.remove();
       if (mounted) setState(() => _art.remove(item));
     } on Exception {
-      _notice('Could not remove this copy.');
+      if (mounted) _notice(context.badge('cannotRemove'));
     }
   }
 
@@ -184,7 +182,7 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
             _saved = null;
             _savedPath = null;
           });
-          if (unexpected) _notice('Badge disconnected.');
+          if (unexpected) _notice(context.badge('lost'));
         }),
       );
     } on Exception catch (e) {
@@ -220,12 +218,12 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
                 CircleAvatar(radius: 86, backgroundImage: item.thumbnail),
                 const SizedBox(height: 20),
                 BadgeAction(
-                  text: 'Connect & send',
+                  text: context.badge('both'),
                   action: () => Navigator.pop(sheet, true),
                 ),
                 TextButton(
                   onPressed: () => Navigator.pop(sheet),
-                  child: const Text('Cancel'),
+                  child: Text(context.badge('cancel')),
                 ),
               ],
             ),
@@ -242,7 +240,7 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
     try {
       final artwork = await item.prepare();
       if (!mounted || _session != session || !session.connected) {
-        _notice('Badge disconnected.');
+        if (mounted) _notice(context.badge('lost'));
         return;
       }
       await session.send(
@@ -272,8 +270,8 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
     return Semantics(
       button: true,
       selected: active,
-      label: '${item.local ? "My artwork" : "Sample artwork"} $index',
-      hint: _connected ? 'Send to badge' : 'Preview artwork',
+      label: "${context.badge(item.local ? 'mine' : 'sample')} $index",
+      hint: _connected ? context.badge('send') : context.badge('preview'),
       child: GestureDetector(
         onLongPress: item.local && !_busy ? () => _remove(item) : null,
         onTap: _busy ? null : () => _send(item),
@@ -312,16 +310,16 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
   Widget build(BuildContext context) {
     final connected = _connected;
     final label = _closing
-        ? 'Disconnecting…'
+        ? context.badge('disconnecting')
         : _connecting
-        ? 'Connecting…'
+        ? context.badge('connecting')
         : _picking
-        ? 'Adding artwork…'
+        ? context.badge('adding')
         : _progress != null
-        ? 'Sending…'
+        ? context.badge('sending')
         : connected
-        ? 'Disconnect'
-        : 'Connect';
+        ? context.badge('disconnect')
+        : context.badge('connect');
     return PopScope(
       canPop: !_expanded,
       onPopInvokedWithResult: (didPop, _) {

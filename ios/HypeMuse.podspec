@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name = 'HypeMuse'
-  s.version = '0.2.0'
+  s.version = '0.2.1'
   s.summary = 'Hype Muse Pixel Badge Bluetooth transport'
   s.homepage = 'https://hype-muse.com/product/pixel-badge/'
   s.license = { :type => 'Proprietary', :file => '../LICENSE' }
@@ -9,7 +9,7 @@ Pod::Spec.new do |s|
   s.source_files = 'Core/*.{h,m}', 'Native/*.swift'
   s.public_header_files = 'Core/HMBTransport.h'
   s.swift_version = '5.9'
-  s.resource_bundles = { 'HypeMuseBadge' => ['Assets/device_badge.jpg'] }
+  s.resource_bundles = { 'HypeMuseBadge' => ['Assets/device_badge.jpg', 'Assets/badge.json'] }
   s.platform = :ios, '15.0'
   s.vendored_frameworks = 'Frameworks/*.xcframework'
   s.frameworks = 'CoreBluetooth', 'UIKit', 'SwiftUI', 'PhotosUI', 'AVFoundation', 'ImageIO'

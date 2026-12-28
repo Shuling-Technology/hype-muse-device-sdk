@@ -1,5 +1,5 @@
 name: hype_muse_device
-version: 0.2.0
+version: 0.2.1
 description: Local artwork preparation and Bluetooth delivery to a Hype Muse Pixel Badge.
 publish_to: none
 repository: https://github.com/Shuling-Technology/hype-muse-device-sdk

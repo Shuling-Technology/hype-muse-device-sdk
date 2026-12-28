@@ -69,7 +69,7 @@ class BadgeActivity : ComponentActivity() {
         val mac = waitingAddress
         waitingAddress = null
         if (mac != null && BadgeClient.permissions().all { grants[it] == true }) connect(mac)
-        else toast("Allow Bluetooth access to connect.")
+        else toast(getString(R.string.hm_denied))
     }
     private val scan = registerForActivityResult(ScanContract()) { result ->
         result.contents?.let { pair(it) }
@@ -93,29 +93,29 @@ class BadgeActivity : ComponentActivity() {
             insets
         }
         val header = LinearLayout(this).apply { gravity = Gravity.CENTER; setPadding(dp(18),0,dp(18),0) }
-        menu = icon("▦","Gallery") { expand(!expanded) }
+        menu = icon("▦",getString(R.string.hm_gallery)) { expand(!expanded) }
         header.addView(menu,dp(44),dp(44))
-        header.addView(text("Device",20,true),LinearLayout.LayoutParams(0,dp(52),1f))
-        header.addView(icon("🛒","Shop") { shop() },dp(44),dp(44))
+        header.addView(text(getString(R.string.hm_device),20,true),LinearLayout.LayoutParams(0,dp(52),1f))
+        header.addView(icon("🛒",getString(R.string.hm_shop)) { shop() },dp(44),dp(44))
         root.addView(header,match(),dp(56))
         scroll = ScrollView(this)
         val content = column()
         top = column()
-        status = text("",14,true)
-        top.addView(status,lp(164,34,16))
+        status = text("",14,true).apply { minWidth=dp(164); minHeight=dp(34); setPadding(dp(12),0,dp(12),0) }
+        top.addView(status,lp(-2,-2,16))
         val diameter = minOf(resources.displayMetrics.widthPixels * 60 / 100,dp(236))
         val face = FrameLayout(this)
         face.addView(ImageView(this).apply {
             setImageResource(R.drawable.hm_badge)
             circle("#0B0B0B")
         },diameter,diameter)
-        hero = ImageView(this).apply { circle("#0B0B0B"); contentDescription="Saved artwork" }
+        hero = ImageView(this).apply { circle("#0B0B0B"); contentDescription=getString(R.string.hm_saved) }
         face.addView(hero,FrameLayout.LayoutParams(diameter*4/5,diameter*4/5,Gravity.CENTER))
         top.addView(face,LinearLayout.LayoutParams(diameter,diameter).apply { topMargin=dp(28) })
-        titleText=text("",20,true)
-        hint=text("",15)
-        top.addView(titleText,lp(-1,36,16))
-        top.addView(hint,match(),dp(44))
+        titleText=text("",20,true).apply { minHeight=dp(36); setPadding(dp(12),0,dp(12),0) }
+        hint=text("",15).apply { minHeight=dp(44) }
+        top.addView(titleText,lp(-1,-2,16))
+        top.addView(hint,match(),-2)
         content.addView(top,match(),-2)
         grid=GridLayout(this).apply { columnCount=4 }
         content.addView(grid,lp(-1,-2,12))
@@ -150,7 +150,7 @@ class BadgeActivity : ComponentActivity() {
             val jpeg=runCatching { BadgePhoto.prepare(load()) }.getOrNull()
             runOnUiThread {
                 if(isDestroyed || isFinishing) return@runOnUiThread
-                if(jpeg==null) toast("Select a local JPEG or PNG up to 32 MiB.")
+                if(jpeg==null) toast(getString(R.string.hm_photo))
                 else {
                     photos.add(0,jpeg)
                     if(photos.size>32) photos.removeAt(photos.lastIndex)
@@ -178,6 +178,7 @@ class BadgeActivity : ComponentActivity() {
     private fun expand(value:Boolean) {
         expanded=value
         top.visibility=if(value) View.GONE else View.VISIBLE
+        menu.contentDescription=getString(if(value) R.string.hm_back else R.string.hm_gallery)
         menu.text=if(value) "‹" else "▦"
         scroll.scrollTo(0,0)
         refresh()
@@ -199,12 +200,12 @@ class BadgeActivity : ComponentActivity() {
         }
         tile(text("+",32).apply {
             circle("#24242C")
-            contentDescription="Add artwork"
+            contentDescription=getString(R.string.hm_add)
             setOnClickListener { picker.launch("image/*") }
         })
         for((i,bytes) in photos.withIndex()) tile(ImageView(this).apply {
             circle("#30333F")
-            contentDescription="Send artwork ${i+1}"
+            contentDescription=getString(R.string.hm_send) + " " + (i+1)
             setImageBitmap(BitmapFactory.decodeByteArray(bytes,0,bytes.size,BitmapFactory.Options().apply { inSampleSize=2 }))
             setOnClickListener {
                 if (client.state==BadgeClient.State.IDLE) { selected=bytes; ask() }
@@ -214,18 +215,18 @@ class BadgeActivity : ComponentActivity() {
     }
 
     private fun ask(){
-        val field=EditText(this).apply { hint="AA:BB:CC:DD:EE:FF";isSingleLine=true }
-        AlertDialog.Builder(this).setTitle("Badge address").setView(field)
-            .setNeutralButton("Scan QR"){ _,_ ->
+        val field=EditText(this).apply { textDirection=View.TEXT_DIRECTION_LTR; hint="AA:BB:CC:DD:EE:FF";isSingleLine=true }
+        AlertDialog.Builder(this).setTitle(getString(R.string.hm_address)).setView(field)
+            .setNeutralButton(getString(R.string.hm_scan)){ _,_ ->
                 scan.launch(ScanOptions().setDesiredBarcodeFormats(ScanOptions.QR_CODE)
-                    .setBeepEnabled(false).setPrompt("Scan your Pixel Badge"))
-            }.setNegativeButton("Cancel",null)
-            .setPositiveButton(if(selected==null) "Connect" else "Connect & send"){ _,_->pair(field.text.toString()) }
+                    .setBeepEnabled(false).setPrompt(getString(R.string.hm_point)))
+            }.setNegativeButton(getString(R.string.hm_cancel),null)
+            .setPositiveButton(if(selected==null) getString(R.string.hm_connect) else getString(R.string.hm_both)){ _,_->pair(field.text.toString()) }
             .show()
     }
 
     private fun pair(raw:String) {
-        val mac=BadgeClient.address(raw) ?: return toast("Invalid Pixel Badge code.")
+        val mac=BadgeClient.address(raw) ?: return toast(getString(R.string.hm_invalid))
         expand(false)
         waitingAddress=mac
         permission.launch(BadgeClient.permissions())
@@ -235,7 +236,7 @@ class BadgeActivity : ComponentActivity() {
         client.connect(mac){ error ->
             val photo=selected
             selected=null
-            if(error!=null) toast(error.message)
+            if(error!=null) toast(failure(error))
             else if(photo!=null) send(photo)
         }
     }
@@ -244,30 +245,30 @@ class BadgeActivity : ComponentActivity() {
         expand(false)
         client.sendPrepared(data){ error ->
             if(error==null){ saved=data;render() }
-            else toast(error.message)
+            else toast(failure(error))
         }
     }
 
     private fun shop(){
         val url=BadgeClient.product(intent.getStringExtra("partner"))
         try { startActivity(Intent(Intent.ACTION_VIEW,url)) }
-        catch(_:android.content.ActivityNotFoundException){ toast("Open hype-muse.com in your browser.") }
+        catch(_:android.content.ActivityNotFoundException){ toast(getString(R.string.hm_offline)) }
     }
 
     private fun render(){
         val idle=client.state==BadgeClient.State.IDLE
         val linking=client.state==BadgeClient.State.CONNECTING
         val writing=client.state==BadgeClient.State.WRITING
-        status.text=when {idle->"Disconnected";linking->"Connecting…";else->"Connected"}
+        status.text=when {idle->getString(R.string.hm_disconnected);linking->getString(R.string.hm_connecting);else->getString(R.string.hm_connected)}
         status.setTextColor(color(when {idle->"#FF625B";linking->"#EBA6FA";else->"#64EBC1"}))
         status.background=pill(when {idle->"#401916";linking->"#362039";else->"#12302D"})
-        titleText.text=if(idle || linking)"Wear your favorite work" else client.name
+        titleText.text=if(idle || linking)getString(R.string.hm_wear) else client.name
         hint.text=when {
-            idle->"Buy on website  ↗"
-            linking->"Checking badge…"
-            writing->"Sending · ${(progress*100).toInt()}%"
-            saved!=null->"✓  Saved to badge"
-            else->"Tap an image to send"
+            idle->getString(R.string.hm_buy) + "  ↗"
+            linking->getString(R.string.hm_checking)
+            writing->getString(R.string.hm_sending).removeSuffix("…") + " · ${(progress*100).toInt()}%"
+            saved!=null->"✓  " + getString(R.string.hm_saved)
+            else->getString(R.string.hm_tap)
         }
         hint.setTextColor(color(if(idle || linking)"#F092FF" else "#64EBC1"))
         hint.setOnClickListener(if(idle) View.OnClickListener {shop()} else null)
@@ -278,7 +279,7 @@ class BadgeActivity : ComponentActivity() {
             hero.setImageBitmap(BitmapFactory.decodeByteArray(photo,0,photo.size))
         }
         if(photo!=null)hero.visibility=View.VISIBLE
-        action.text=when {idle->"Connect";linking->"Cancel";writing->"Sending…";else->"Disconnect"}
+        action.text=when {idle->getString(R.string.hm_connect);linking->getString(R.string.hm_cancel);writing->getString(R.string.hm_sending);else->getString(R.string.hm_disconnect)}
         action.isEnabled=!writing
         action.background=if(idle) GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
             intArrayOf(color("#E172F3"),color("#D55EE9"))).apply {cornerRadius=dp(40).toFloat()}
@@ -291,6 +292,16 @@ class BadgeActivity : ComponentActivity() {
         io.shutdownNow()
         super.onDestroy()
     }
+
+    private fun failure(error: BadgeException) = getString(when(error.code) {
+        "DISCONNECTED", "NOT_CONNECTED" -> R.string.hm_lost
+        "PERMISSION", "PERMISSION_DENIED" -> R.string.hm_denied
+        "INVALID_PHOTO", "FORMAT" -> R.string.hm_photo
+        "BAD_TARGET" -> R.string.hm_invalid
+        "TIMEOUT", "UNCONFIRMED" -> R.string.hm_no_ack
+        "BUSY" -> R.string.hm_busy
+        else -> R.string.hm_retry
+    })
 
     private fun toast(message:String?) {
         if(!isDestroyed && !isFinishing)Toast.makeText(this,message,Toast.LENGTH_SHORT).show()

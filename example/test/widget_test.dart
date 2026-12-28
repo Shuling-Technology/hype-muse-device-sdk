@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:badge_demo/main.dart';
+import 'package:hype_muse_device/hype_muse_device.dart';
 import 'package:hype_muse_device/src/ui/device_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,6 +8,50 @@ import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 
 void main() {
+  testWidgets(
+    'all localized screens fit a small phone, mirror Arabic and preserve empty gallery',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 568);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+      for (final locale in BadgeText.supportedLocales) {
+        tester.platformDispatcher.localesTestValue = [locale];
+        await tester.pumpWidget(Demo(key: ValueKey(locale)));
+        await tester.pumpAndSettle();
+        expect(
+          find.text(BadgeText.lookup(locale, 'device')),
+          findsOneWidget,
+          reason: locale.toString(),
+        );
+        expect(
+          find.text(BadgeText.lookup(locale, 'connect')).hitTestable(),
+          findsOneWidget,
+        );
+        expect(
+          find.bySemanticsLabel(BadgeText.lookup(locale, 'add')),
+          findsOneWidget,
+        );
+        final context = tester.element(find.byType(BadgeDevicePage));
+        expect(
+          Directionality.of(context),
+          locale.languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+        );
+        expect(tester.takeException(), isNull, reason: locale.toString());
+      }
+    },
+  );
+  test('host locale aliases and fallback', () {
+    expect(BadgeText.lookup(const Locale('cmn'), 'device'), '设备');
+    expect(BadgeText.lookup(const Locale('zh', 'HK'), 'connect'), '連線');
+    expect(BadgeText.lookup(const Locale('pt', 'BR'), 'connect'), 'Conectar');
+    expect(
+      BadgeText.lookup(const Locale('en', 'GB'), 'wear'),
+      contains('favourite'),
+    );
+    expect(BadgeText.lookup(const Locale('fi'), 'device'), 'Device');
+  });
   for (final size in [
     const Size(428, 926),
     const Size(320, 568),
@@ -37,7 +82,7 @@ void main() {
     });
   }
 
-  testWidgets('tap a sample offline, cancel without connecting', (
+  testWidgets('start with no sample photos, then preview a host image offline', (
     tester,
   ) async {
     tester.view.devicePixelRatio = 1;
@@ -45,7 +90,35 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
     await tester.pumpWidget(const Demo());
-    await tester.tap(find.bySemanticsLabel('Sample artwork 1').first);
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Add artwork'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('Sample artwork|My artwork')),
+      findsNothing,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BadgeDevicePage(
+          imageBytes: base64Decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNg6GAAAAEUAIkxMGk9AAAAAElFTkSuQmCC',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final imported = find.bySemanticsLabel('My artwork 1');
+    for (
+      var attempt = 0;
+      imported.evaluate().isEmpty && attempt < 100;
+      attempt++
+    ) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    expect(imported, findsWidgets);
+    await tester.tap(imported.first);
     await tester.pumpAndSettle();
     expect(find.text('Connect & send'), findsOneWidget);
     await tester.tap(find.text('Cancel'));
@@ -78,7 +151,7 @@ void main() {
     expect(find.text('Saved to badge'), findsNothing);
     await hero(
       base64Decode(
-        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=',
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNg6GAAAAEUAIkxMGk9AAAAAElFTkSuQmCC',
       ),
       null,
     );

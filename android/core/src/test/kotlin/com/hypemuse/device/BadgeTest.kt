@@ -15,6 +15,21 @@ import java.io.ByteArrayOutputStream
 @Config(sdk = [34])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class BadgeTest {
+    @Test fun resolvesDeviceLabelsAndArabicDirection() {
+        val app = org.robolectric.RuntimeEnvironment.getApplication()
+        fun local(tag: String): android.content.Context {
+            val config = android.content.res.Configuration(app.resources.configuration)
+            config.setLocale(java.util.Locale.forLanguageTag(tag))
+            return app.createConfigurationContext(config)
+        }
+        assertEquals("連線", local("zh-Hant-TW").getString(R.string.hm_connect))
+        assertEquals("连接", local("zh-CN").getString(R.string.hm_connect))
+        assertEquals("Perangkat", local("id-ID").getString(R.string.hm_device))
+        assertEquals("الجهاز", local("ar").getString(R.string.hm_device))
+        assertEquals(android.view.View.LAYOUT_DIRECTION_RTL, local("ar").resources.configuration.layoutDirection)
+        assertEquals("Device", local("fi").getString(R.string.hm_device))
+    }
+
     @Test fun acceptsOnlyDevicePayloads() {
         val qr = "https://hype-muse.com/download/?action=connect-device&mac=abcdef012345"
         assertEquals("AB:CD:EF:01:23:45", BadgeClient.address(qr))

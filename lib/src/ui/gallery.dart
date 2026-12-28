@@ -6,7 +6,7 @@ import '../artwork.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 
-/// App-private imports are separate from the offline artwork shipped with the demo.
+/// Separate private imports from optional artwork provided by the host.
 class Artwork {
   const Artwork.sample(this.path) : local = false, prepared = null;
   Artwork.memory(BadgeArtwork value)

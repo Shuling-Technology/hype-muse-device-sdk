@@ -16,6 +16,8 @@ private enum Panel: String, Identifiable {
 }
 
 @MainActor public struct BadgeDeviceView: View {
+  @Environment(\.locale) private var locale
+  private func tr(_ key: String) -> String { BadgeText.lookup(key, locale: locale) }
   @ObservedObject private var client = BadgeClient.shared
   @Environment(\.dismiss) private var dismiss
   @Environment(\.openURL) private var openURL
@@ -116,7 +118,7 @@ private enum Panel: String, Identifiable {
     .alert(
       "Pixel Badge", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })
     ) {
-      Button("OK", role: .cancel) {}
+      Button(tr("ok"), role: .cancel) {}
     } message: {
       Text(error ?? "")
     }
@@ -124,26 +126,26 @@ private enum Panel: String, Identifiable {
 
   private var header: some View {
     ZStack {
-      Text("Device").font(.system(size: 20, weight: .semibold))
+      Text(tr("device")).font(.system(size: 20, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.72).padding(.horizontal, 98)
       HStack {
         Button {
           expanded.toggle()
         } label: {
-          Image(systemName: expanded ? "chevron.left" : "square.grid.2x2.fill")
+          Image(systemName: expanded ? "chevron.backward" : "square.grid.2x2.fill")
             .frame(width: 40, height: 40).background(.white.opacity(0.09), in: Circle())
-        }.accessibilityLabel(expanded ? "Back" : "Gallery")
+        }.accessibilityLabel(expanded ? tr("back") : tr("gallery"))
         Spacer()
         Button(action: shop) {
           Image(systemName: "cart").frame(width: 40, height: 40).background(
             .white.opacity(0.09), in: Circle())
-        }.accessibilityLabel("Shop")
+        }.accessibilityLabel(tr("shop"))
         if showClose {
           Button {
             dismiss()
           } label: {
             Image(systemName: "xmark").frame(width: 36, height: 40)
           }
-          .accessibilityLabel("Close")
+          .accessibilityLabel(tr("close"))
         }
       }.padding(.horizontal, 20)
     }.frame(height: 50)
@@ -155,7 +157,7 @@ private enum Panel: String, Identifiable {
     return VStack(spacing: 0) {
       HStack(spacing: 7) {
         Image(systemName: ready ? "checkmark.circle" : "antenna.radiowaves.left.and.right")
-        Text(ready ? "Connected" : (linking ? "Connecting…" : "Disconnected"))
+        Text(ready ? tr("connected") : (linking ? tr("connecting") : tr("disconnected")))
       }.font(.system(size: 14, weight: .medium)).foregroundColor(tint)
         .frame(minWidth: 156, minHeight: 33).background(tint.opacity(0.15), in: Capsule())
       ZStack {
@@ -170,25 +172,25 @@ private enum Panel: String, Identifiable {
             .degrees(-90))
         }
       }.frame(width: side, height: side).padding(.top, 28)
-      Text(ready ? client.name : "Wear your favorite work").font(
+      Text(ready ? client.name : tr("wear")).font(
         .system(size: 20, weight: .semibold)
       )
       .lineLimit(1).minimumScaleFactor(0.75).padding(.top, 18)
       Group {
         if ready {
           if client.state == .writing {
-            Text("Sending · \(Int(client.progress*100))%")
+            Text(tr("sending").replacingOccurrences(of: "…", with: "") + " · \(Int(client.progress*100))%")
           } else if saved != nil {
-            Label("Saved to badge", systemImage: "checkmark.circle")
+            Label(tr("saved"), systemImage: "checkmark.circle")
           } else {
-            Text("Tap an image to send")
+            Text(tr("tap"))
           }
         } else if linking {
-          Text("Checking badge…")
+          Text(tr("checking"))
         } else {
           Button(action: shop) {
             HStack {
-              Text("Buy on website")
+              Text(tr("buy"))
               Image(systemName: "arrow.up.right.square")
             }
           }
@@ -211,7 +213,7 @@ private enum Panel: String, Identifiable {
         )
         .overlay(Image(systemName: "plus").font(.title2))
         .overlay(Circle().stroke(.white.opacity(0.3), lineWidth: 1))
-      }.accessibilityLabel("Add artwork")
+      }.accessibilityLabel(tr("add"))
       ForEach(items) { piece in
         Button {
           if ready {
@@ -224,7 +226,7 @@ private enum Panel: String, Identifiable {
           Image(uiImage: piece.preview).resizable().aspectRatio(1, contentMode: .fit)
             .clipShape(Circle()).overlay(
               Circle().stroke(saved?.id == piece.id ? pink : .white.opacity(0.15), lineWidth: 3))
-        }.accessibilityLabel("Send artwork")
+        }.accessibilityLabel(tr("send"))
       }
     }.padding(.horizontal, 20).padding(.bottom, 12).disabled(busy)
   }
@@ -241,9 +243,9 @@ private enum Panel: String, Identifiable {
     } label: {
       Text(
         client.state == .idle
-          ? "Connect"
+          ? tr("connect")
           : (client.state == .connecting
-            ? "Cancel" : (client.state == .writing ? "Sending…" : "Disconnect"))
+            ? tr("cancel") : (client.state == .writing ? tr("sending") : tr("disconnect")))
       )
       .font(.system(size: 17, weight: .semibold)).frame(maxWidth: .infinity, minHeight: 54)
       .background(
@@ -261,7 +263,7 @@ private enum Panel: String, Identifiable {
         guard let preview = UIImage(data: jpeg) else { return }
         items.insert(Piece(bytes: jpeg, preview: preview), at: 0)
         if items.count > 32 { items.removeLast() }
-      } catch { self.error = error.localizedDescription }
+      } catch { self.error = BadgeText.failure(error, locale: locale) }
     }
   }
   private func afterPanel() {
@@ -274,7 +276,7 @@ private enum Panel: String, Identifiable {
     pendingCode = nil
     expanded = false
     guard client.state == .idle else {
-      error = "Close the other Device session first."
+      error = tr("busy")
       return
     }
     ownsSession = true
@@ -283,7 +285,7 @@ private enum Panel: String, Identifiable {
         try Task.checkCancellation()
         try await client.connect(code)
         if let piece = piece { send(piece) }
-      } catch { self.error = error.localizedDescription }
+      } catch { self.error = BadgeText.failure(error, locale: locale) }
     }
   }
   private func send(_ piece: Piece) {
@@ -293,12 +295,12 @@ private enum Panel: String, Identifiable {
         try Task.checkCancellation()
         try await client.sendPrepared(piece.bytes)
         if client.state == .ready { saved = piece }
-      } catch { self.error = error.localizedDescription }
+      } catch { self.error = BadgeText.failure(error, locale: locale) }
     }
   }
   private func shop() {
     do { openURL(try BadgeClient.product(partner: partner)) } catch {
-      self.error = error.localizedDescription
+      self.error = BadgeText.failure(error, locale: locale)
     }
   }
 }

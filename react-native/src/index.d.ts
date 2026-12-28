@@ -15,3 +15,9 @@ export declare const Badge: {
   getState(): Promise<BadgeState>;
   disconnect(): Promise<void>;
 };
+
+/** Localized labels for the example controls or a custom host UI. */
+export declare function badgeLabels(locale?: string): Readonly<Record<
+  'device' | 'address' | 'headless' | 'saved' | 'retry' | 'denied' |
+  'invalid' | 'noAck' | 'busy' | 'photo' | 'lost', string
+>>;

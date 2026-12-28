@@ -59,3 +59,13 @@ test('transfer rejection is passed to the host', async () => {
   const badge = createBadge({send: async () => { throw error; }}, {});
   await assert.rejects(badge.send('YQ=='), {code: 'TIMEOUT'});
 });
+
+test('host labels use locale variants and English fallback', () => {
+  const {badgeLabels} = require('../src/localization');
+  assert.equal(badgeLabels('zh-Hant-TW').device, '裝置');
+  assert.equal(badgeLabels('cmn').device, '设备');
+  assert.equal(badgeLabels('ar-EG').device, 'الجهاز');
+  assert.equal(badgeLabels('pt_BR').saved, 'Salvo no broche');
+  assert.equal(badgeLabels('de').device, 'Gerät');
+  assert.equal(badgeLabels('fi').device, 'Device');
+});

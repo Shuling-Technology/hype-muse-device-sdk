@@ -35,11 +35,13 @@ struct PhotoPicker: UIViewControllerRepresentable {
 }
 
 struct PairView: View {
+  @Environment(\.locale) private var locale
+  private func tr(_ key: String) -> String { BadgeText.lookup(key, locale: locale) }
   let sending: Bool
   let done: (String?) -> Void
   @State private var raw = ""
   @State private var scanning = false
-  @State private var hint = "Enter the address printed on your badge."
+  @State private var hint = "enter"
   var body: some View {
     NavigationView {
       ScrollView {
@@ -50,31 +52,31 @@ struct PairView: View {
               if let code = value.flatMap(BadgeClient.address) {
                 raw = code
               } else {
-                hint = "Check camera access or enter the address manually."
+                hint = "camera"
               }
             }.aspectRatio(1, contentMode: .fit).clipShape(RoundedRectangle(cornerRadius: 20))
           }
-          Text(hint).foregroundColor(.secondary)
-          TextField("AA:BB:CC:DD:EE:FF", text: $raw).autocapitalization(.allCharacters)
+          Text(tr(hint)).foregroundColor(.secondary)
+          TextField("AA:BB:CC:DD:EE:FF", text: $raw).environment(\.layoutDirection, .leftToRight).autocapitalization(.allCharacters)
             .disableAutocorrection(true).textFieldStyle(.roundedBorder)
-          Button(sending ? "Connect & send" : "Connect") {
+          Button(sending ? tr("both") : tr("connect")) {
             if let mac = BadgeClient.address(raw) {
               done(mac)
             } else {
-              hint = "Invalid Pixel Badge code."
+              hint = "invalid"
             }
           }.buttonStyle(.borderedProminent)
-          Button(scanning ? "Enter address manually" : "Scan QR code") {
+          Button(scanning ? tr("manual") : tr("scan")) {
             if Bundle.main.object(forInfoDictionaryKey: "NSCameraUsageDescription") != nil {
               scanning.toggle()
             } else {
-              hint = "This app supports manual entry only."
+              hint = "camera"
             }
           }
         }.padding(24)
       }
-      .navigationTitle("Connect badge").navigationBarTitleDisplayMode(.inline)
-      .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { done(nil) } } }
+      .navigationTitle(tr("pair")).navigationBarTitleDisplayMode(.inline)
+      .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("cancel")) { done(nil) } } }
     }.navigationViewStyle(.stack).preferredColorScheme(.dark)
   }
 }

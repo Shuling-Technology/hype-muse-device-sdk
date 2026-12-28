@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name = 'hype_muse_device'
-  s.version = '0.2.0'
+  s.version = '0.2.1'
   s.summary = 'Hype Muse Pixel Badge Bluetooth transport'
   s.homepage = 'https://hype-muse.com/product/pixel-badge/'
   s.license = { :type => 'Proprietary', :file => '../LICENSE' }

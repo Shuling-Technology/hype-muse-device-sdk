@@ -1,3 +1,4 @@
+import '../strings.dart';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
@@ -36,7 +37,9 @@ class DeviceHeader extends StatelessWidget {
         children: [
           IconButton(
             onPressed: toggle,
-            tooltip: expanded ? 'Back' : 'Gallery',
+            tooltip: expanded
+                ? context.badge('back')
+                : context.badge('gallery'),
             style: style,
             icon: Icon(
               expanded
@@ -45,9 +48,9 @@ class DeviceHeader extends StatelessWidget {
               size: 19,
             ),
           ),
-          const Expanded(
+          Expanded(
             child: Text(
-              'Device',
+              context.badge('device'),
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white,
@@ -60,7 +63,7 @@ class DeviceHeader extends StatelessWidget {
             IconButton(
               onPressed: shop,
               style: style,
-              tooltip: 'Shop Pixel Badge',
+              tooltip: context.badge('shop'),
               icon: const Icon(Icons.shopping_cart_outlined, size: 21),
             )
           else
@@ -90,10 +93,18 @@ class BadgeHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (status, ink, tint) = connected
-        ? ('Connected', readyInk, const Color(0xff12302d))
+        ? (context.badge('connected'), readyInk, const Color(0xff12302d))
         : connecting
-        ? ('Connecting…', const Color(0xffeba6fa), const Color(0xff362039))
-        : ('Disconnected', const Color(0xffff625b), const Color(0xff401916));
+        ? (
+            context.badge('connecting'),
+            const Color(0xffeba6fa),
+            const Color(0xff362039),
+          )
+        : (
+            context.badge('disconnected'),
+            const Color(0xffff625b),
+            const Color(0xff401916),
+          );
     final size = MediaQuery.sizeOf(context);
     final compact = size.height < 740;
     final diameter = (size.width * .605).clamp(148.0, compact ? 184.0 : 236.0);
@@ -163,7 +174,7 @@ class BadgeHero extends StatelessWidget {
                       width: diameter * .8,
                       height: diameter * .8,
                       fit: BoxFit.cover,
-                      semanticLabel: 'Artwork saved to badge',
+                      semanticLabel: context.badge('saved'),
                       gaplessPlayback: true,
                     ),
                   ),
@@ -183,7 +194,7 @@ class BadgeHero extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Text(
-            connected ? name : 'Wear your favorite work',
+            connected ? name : context.badge('wear'),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
@@ -212,10 +223,10 @@ class BadgeHero extends StatelessWidget {
                 Flexible(
                   child: Text(
                     sending != null
-                        ? 'Sending · ${(sending * 100).floor()}%'
+                        ? "${context.badge('sending').replaceFirst('…', '')} · ${(sending * 100).floor()}%"
                         : photo != null
-                        ? 'Saved to badge'
-                        : 'Tap an image to send',
+                        ? context.badge('saved')
+                        : context.badge('tap'),
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 14, height: 1.4, color: ink),
                   ),
@@ -231,8 +242,8 @@ class BadgeHero extends StatelessWidget {
             ),
             iconAlignment: IconAlignment.end,
             icon: const Icon(Icons.open_in_new_rounded, size: 16),
-            label: const Text(
-              'Buy on website',
+            label: Text(
+              context.badge('buy'),
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
             ),
           )
@@ -302,7 +313,7 @@ class AddArtwork extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
-    label: 'Add artwork',
+    label: context.badge('add'),
     child: GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
