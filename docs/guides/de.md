@@ -1,6 +1,6 @@
 # Pixel Badge · Integrationsanleitung
 
-[v0.2.1](../../README.md) · Deutsch · [Beispiele](#sdk)
+[v0.3.0](../../README.md) · Deutsch · [Beispiele](#sdk)
 
 Ergänze das Exportmenü um „An Pixel Badge senden“. Die Galerie ist anfangs leer. Füge über + ein Bild hinzu oder übergib es direkt aus der App.
 
@@ -15,7 +15,22 @@ Lade das Bild zuerst auf das Smartphone. Statische JPEG- oder PNG-Dateien dürfe
 Lege das Repository im folgenden Ordner ab und wähle pro App eine Integration.
 
 ```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+git clone --branch v0.3.0 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+```
+
+## Funktionsweise
+
+[![Anleitung ansehen · Simulierte Bluetooth-Verbindung](../media/device-demo.gif)](../media/device-demo.mp4)
+
+[Anleitung ansehen · MP4 · 30 s](../media/device-demo.mp4) · Simulierte Bluetooth-Verbindung
+
+Mit + eine lokale GIF- oder unterstützte Videodatei auswählen oder die Bytes über dieselbe API übergeben. Die Galerie zeigt das erste Bild. Erst beim Senden erzeugt das Handy offline eine AVI-Datei ohne Ton. Bluetooth eingeschaltet lassen und die Schreibbestätigung abwarten. Ein- und Ausgabe dürfen jeweils höchstens 32 MiB groß sein. Die Unterstützung hängt vom Codec ab. Unter iOS vor der Pod-Installation das folgende Skript ausführen.
+
+`GIF / MP4 / MOV / MKV / WebM / AVI / …` → `360 × 360 · 15 fps · MJPEG AVI · yuvj420p`
+
+```sh
+# iOS · Swift / Flutter / React Native
+ruby vendor/hype-muse-device-sdk/ios/prepare_media.rb
 ```
 
 ## SDK
@@ -85,7 +100,7 @@ fun transfer(bytes: ByteArray, code: String, finished: (Throwable?) -> Unit) {
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.1.tgz
+npm install ./hypemuse-device-0.3.0.tgz
 (cd ios && pod install)
 ```
 

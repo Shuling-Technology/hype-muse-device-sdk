@@ -1,6 +1,6 @@
 # Pixel Badge · คู่มือการเชื่อมต่อ
 
-[v0.2.1](../../README.md) · ไทย · [ตัวอย่าง](#sdk)
+[v0.3.0](../../README.md) · ไทย · [ตัวอย่าง](#sdk)
 
 เพิ่มคำสั่งส่งไปยัง Pixel Badge ในเมนูส่งออก คลังภาพจะว่างในครั้งแรก กด + หรือส่งภาพจากแอปได้เลย
 
@@ -15,7 +15,22 @@
 วางโค้ดในตำแหน่งด้านล่างและเลือกวิธีเชื่อมต่อเพียงหนึ่งวิธีต่อแอป
 
 ```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+git clone --branch v0.3.0 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+```
+
+## หลักการทำงาน
+
+[![ดูวิดีโอสาธิต · จำลองการเชื่อมต่อบลูทูธ](../media/device-demo.gif)](../media/device-demo.mp4)
+
+[ดูวิดีโอสาธิต · MP4 · 30 s](../media/device-demo.mp4) · จำลองการเชื่อมต่อบลูทูธ
+
+แตะ + เพื่อเลือก GIF หรือวิดีโอที่รองรับจากเครื่อง หรือส่งไบต์ผ่าน API เดิม แกลเลอรีจะแสดงเฟรมแรก โทรศัพท์จะแปลงเป็น AVI แบบไม่มีเสียงโดยไม่ใช้อินเทอร์เน็ตเมื่อส่งเท่านั้น เปิดบลูทูธไว้จนยืนยันการบันทึก ไฟล์ต้นฉบับและไฟล์ที่แปลงแล้วต้องไม่เกินไฟล์ละ 32 MiB ขึ้นอยู่กับตัวแปลงสัญญาณ สำหรับ iOS ให้เรียกใช้คำสั่งด้านล่างก่อนติดตั้งพ็อด
+
+`GIF / MP4 / MOV / MKV / WebM / AVI / …` → `360 × 360 · 15 fps · MJPEG AVI · yuvj420p`
+
+```sh
+# iOS · Swift / Flutter / React Native
+ruby vendor/hype-muse-device-sdk/ios/prepare_media.rb
 ```
 
 ## SDK
@@ -85,7 +100,7 @@ fun transfer(bytes: ByteArray, code: String, finished: (Throwable?) -> Unit) {
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.1.tgz
+npm install ./hypemuse-device-0.3.0.tgz
 (cd ios && pod install)
 ```
 

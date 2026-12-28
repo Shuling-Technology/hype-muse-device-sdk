@@ -1,6 +1,6 @@
 # Pixel Badge · 快速接入
 
-[v0.2.1](../../README.md) · 繁體中文 · [範例](#sdk)
+[v0.3.0](../../README.md) · 繁體中文 · [範例](#sdk)
 
 在作品匯出選單加入「傳送到 Pixel Badge」。範例的作品庫預設為空，請輕點加號或由宿主 App 傳入圖片。
 
@@ -15,7 +15,22 @@
 將程式碼放在宿主專案的下列路徑，只選擇一種接入方式。
 
 ```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+git clone --branch v0.3.0 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+```
+
+## 工作原理
+
+[![觀看操作示範 · 藍牙連線與回執為模擬](../media/device-demo.gif)](../media/device-demo.mp4)
+
+[觀看操作示範 · MP4 · 30 s](../media/device-demo.mp4) · 藍牙連線與回執為模擬
+
+點「＋」選取本機 GIF 或支援的影片，也可沿用原介面傳入檔案內容。匯入時只擷取首幀，傳送時才在手機離線轉成無聲 AVI。保持藍牙開啟並等待徽章確認寫入。來源和輸出各自上限 32 MiB，能否解碼取決於實際編碼。iOS 請在安裝 Pods 前執行下方指令。
+
+`GIF / MP4 / MOV / MKV / WebM / AVI / …` → `360 × 360 · 15 fps · MJPEG AVI · yuvj420p`
+
+```sh
+# iOS · Swift / Flutter / React Native
+ruby vendor/hype-muse-device-sdk/ios/prepare_media.rb
 ```
 
 ## SDK
@@ -85,7 +100,7 @@ fun transfer(bytes: ByteArray, code: String, finished: (Throwable?) -> Unit) {
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.1.tgz
+npm install ./hypemuse-device-0.3.0.tgz
 (cd ios && pod install)
 ```
 

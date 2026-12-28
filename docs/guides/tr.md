@@ -1,6 +1,6 @@
 # Pixel Badge · Entegrasyon kılavuzu
 
-[v0.2.1](../../README.md) · Türkçe · [Örnekler](#sdk)
+[v0.3.0](../../README.md) · Türkçe · [Örnekler](#sdk)
 
 Dışa aktarma menüsüne Pixel Badge’e gönderme seçeneği ekleyin. Galeri başlangıçta boştur. + düğmesiyle ya da uygulamadan görsel ekleyin.
 
@@ -15,7 +15,22 @@ Dışa aktarma menüsüne Pixel Badge’e gönderme seçeneği ekleyin. Galeri b
 Depoyu aşağıdaki dizine yerleştirin ve uygulama için tek bir entegrasyon seçin.
 
 ```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+git clone --branch v0.3.0 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+```
+
+## Nasıl çalışır
+
+[![Tanıtımı izle · Bluetooth simülasyonu](../media/device-demo.gif)](../media/device-demo.mp4)
+
+[Tanıtımı izle · MP4 · 30 s](../media/device-demo.mp4) · Bluetooth simülasyonu
+
++ ile telefondan bir GIF veya desteklenen video seçin ya da aynı API’ye dosya baytlarını iletin. Galeri ilk kareyi gösterir. Telefon yalnızca gönderim sırasında çevrimdışı ve sessiz bir AVI oluşturur. Yazma onayına kadar Bluetooth’u açık tutun. Kaynak ve çıktı dosyaları ayrı ayrı en fazla 32 MiB olabilir. Destek kodeğe bağlıdır. iOS için pod kurulumundan önce aşağıdaki betiği çalıştırın.
+
+`GIF / MP4 / MOV / MKV / WebM / AVI / …` → `360 × 360 · 15 fps · MJPEG AVI · yuvj420p`
+
+```sh
+# iOS · Swift / Flutter / React Native
+ruby vendor/hype-muse-device-sdk/ios/prepare_media.rb
 ```
 
 ## SDK
@@ -85,7 +100,7 @@ Data URI öneki olmadan standart dolgulu Base64 kullanın. Paketi ve ilgili yere
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.1.tgz
+npm install ./hypemuse-device-0.3.0.tgz
 (cd ios && pod install)
 ```
 

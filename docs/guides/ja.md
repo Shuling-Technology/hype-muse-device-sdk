@@ -1,6 +1,6 @@
 # Pixel Badge · 導入ガイド
 
-[v0.2.1](../../README.md) · 日本語 · [サンプル](#sdk)
+[v0.3.0](../../README.md) · 日本語 · [サンプル](#sdk)
 
 書き出しメニューから作品を Pixel Badge に送れます。初回はギャラリーが空です。＋から画像を追加するか、アプリから画像を渡します。
 
@@ -15,7 +15,22 @@
 リポジトリを以下の場所に配置し、アプリに合わせて一つの方式を選びます。
 
 ```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+git clone --branch v0.3.0 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+```
+
+## 仕組み
+
+[![操作デモを見る · Bluetooth 通信はシミュレーションです](../media/device-demo.gif)](../media/device-demo.mp4)
+
+[操作デモを見る · MP4 · 30 s](../media/device-demo.mp4) · Bluetooth 通信はシミュレーションです
+
+＋で端末の GIF や対応動画を選ぶか、同じ API にバイト列を渡します。取り込み時は先頭フレームだけを表示し、送信時に端末内で音声なしの AVI に変換します。Bluetooth を有効にしたまま書き込み完了を待ちます。変換前後それぞれ 32 MiB までです。対応はコーデックによって異なります。iOS では Pod のインストール前に以下を実行します。
+
+`GIF / MP4 / MOV / MKV / WebM / AVI / …` → `360 × 360 · 15 fps · MJPEG AVI · yuvj420p`
+
+```sh
+# iOS · Swift / Flutter / React Native
+ruby vendor/hype-muse-device-sdk/ios/prepare_media.rb
 ```
 
 ## SDK
@@ -85,7 +100,7 @@ fun transfer(bytes: ByteArray, code: String, finished: (Throwable?) -> Unit) {
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.1.tgz
+npm install ./hypemuse-device-0.3.0.tgz
 (cd ios && pod install)
 ```
 

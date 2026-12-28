@@ -1,12 +1,12 @@
 # Hype Muse Device SDK
 
-**Partner integration preview · v0.2.1** · [Hardware checklist](docs/acceptance.md) · [Vendor terms](docs/vendor.md)
+**Partner integration preview · v0.3.0** · [Hardware checklist](docs/acceptance.md) · [Vendor terms](docs/vendor.md)
 
 ### Integration guides
 
 [English (US)](README.md) · [English (UK)](docs/guides/en-GB.md) · [简体中文](docs/zh-CN.md) · [繁體中文](docs/guides/zh-Hant.md) · [日本語](docs/guides/ja.md) · [한국어](docs/guides/ko.md) · [Español](docs/guides/es.md) · [Français](docs/guides/fr.md) · [Deutsch](docs/guides/de.md) · [Italiano](docs/guides/it.md) · [Português](docs/guides/pt.md) · [العربية](docs/guides/ar.md) · [हिन्दी](docs/guides/hi.md) · [বাংলা](docs/guides/bn.md) · [Bahasa Indonesia](docs/guides/id.md) · [Русский](docs/guides/ru.md) · [ไทย](docs/guides/th.md) · [Türkçe](docs/guides/tr.md) · [Tiếng Việt](docs/guides/vi.md)
 
-Add **Send to Pixel Badge** to a creative app. Pass a local image, let the customer pick their badge, and deliver the artwork over Bluetooth. The partner controls navigation. The optional [product link](https://hype-muse.com/product/pixel-badge/) opens on a user tap.
+Add **Send to Pixel Badge** to a creative app. Pass a local photo, GIF or video, let the customer pick their badge, and deliver the artwork over Bluetooth. The partner controls navigation. The optional [product link](https://hype-muse.com/product/pixel-badge/) opens on a user tap.
 
 | Host | Full Device screen | Headless | Sample |
 | --- | --- | --- | --- |
@@ -17,7 +17,39 @@ Add **Send to Pixel Badge** to a creative app. Pass a local image, let the custo
 
 The Device screen includes a round preview, local gallery, QR or manual pairing, connection and write status, a store link and a fixed Connect / Disconnect button. Headless mode leaves the UI to the host. Platform permission dialogs can still appear.
 
-## Languages and photos
+## Send a GIF or video
+
+[![Pixel Badge walkthrough. Tap to open the full MP4. Bluetooth and badge responses are simulated.](docs/media/device-demo.gif)](docs/media/device-demo.mp4)
+
+[Watch the 30-second MP4](docs/media/device-demo.mp4) · English and Chinese captions. The walkthrough uses the Flutter Device screen, a generated animation and simulated pairing, progress and write confirmation. The timing is illustrative.
+
+### How it works
+
+1. **Import.** Tap **+** or pass your local export through the same API as a photo. Supply raw file bytes to Swift, Kotlin or Flutter and padded Base64 to React Native. The existing `image`, `imageBytes` and `imageBase64` parameters also accept GIFs and videos. Remote URLs are not inputs.
+2. **Preview.** The gallery displays a first-frame JPEG with a play symbol. The SDK keeps the motion source for sending. A still JPEG or PNG uses the existing square centre crop. A video or GIF is scaled to a square, so a square source best preserves the composition.
+3. **Connect.** Tap the thumbnail, choose **Connect & send** and scan the badge QR code or enter its Bluetooth address. With an existing connection, tapping the thumbnail sends directly. Keep Bluetooth on and the app in front.
+4. **Convert locally.** Only a send request prepares a motion file. The phone decodes the first video stream, scales to **360 × 360**, samples at **15 fps** and creates a **silent MJPEG AVI**. The sender checks the AVI header, stream count, dimensions, frame rate and frame count. The source stays unchanged.
+5. **Write.** The SDK transmits one file at a time to the selected badge over Bluetooth. **Saved to badge** appears only after the transport confirms the write. Check playback on the physical badge. After a timeout, inspect its album before retrying.
+
+| Local input | Transfer file | Processing |
+| --- | --- | --- |
+| JPEG, PNG | 360 × 360 JPEG | Correct orientation, centre crop, flatten transparency on black |
+| GIF | 360 × 360 MJPEG AVI | Sample frame timing at 15 fps, one pass |
+| Video | 360 × 360 MJPEG AVI | 15 fps, YUV 4:2:0 full range, no audio |
+
+The SDK probes the bytes, so no extension or manual conversion is required. Tested examples include **MP4, MOV, M4V, MKV, WebM, AVI, 3GP, WMV, FLV, MPEG and TS**. A container can hold many codecs. The bundled decoder must support the actual stream. The system picker can show fewer formats than a direct byte export. DRM, playlists, audio-only files and damaged media are outside the supported flow.
+
+**Size limits.** Each source and generated AVI must fit within 32 MiB. MJPEG can be larger than the source. Trim long clips before export. No automatic trimming is applied. The screen holds a bounded session gallery. The Flutter sample opts into persistence and stores both the poster and motion source locally until removed. Temporary conversion files are cleaned up on completion. Use a badge firmware with AVI playback and enough free space.
+
+Equivalent conversion for checking a supported local clip on a workstation:
+
+```sh
+ffmpeg -i input.mp4 -map 0:V:0 -vf "scale=360:360,fps=15" -c:v mjpeg -pix_fmt yuvj420p -q:v 5 -an output.avi
+```
+
+The same command accepts a GIF as input. Partners do not need to run this command on a server.
+
+## Languages and media
 
 The Device screen supports 19 locale options, including both Chinese scripts and US and UK English. The guides above cover built-in and headless integration. Pick the host language before opening Device. An unsupported locale falls back to English.
 
@@ -26,19 +58,27 @@ The Device screen supports 19 locale options, including both Chinese scripts and
 - React Native opens the native screen. For custom controls, `badgeLabels('zh-Hant')` or `badgeLabels()` returns localized labels. Use stable error codes to translate custom errors.
 - Flutter follows the nearest `Localizations`. Include the Flutter SDK package `flutter_localizations`, set `supportedLocales: BadgeText.supportedLocales` and `localizationsDelegates: GlobalMaterialLocalizations.delegates` on the host MaterialApp, or use the host's existing locale setup. See the [demo](example/lib/main.dart).
 
-A fresh install has an empty gallery. Tap **+** to add a local image or pass an export to the SDK. Updating preserves the user's own imports. The round badge product image stays in the interface.
+A fresh install has an empty gallery. Tap **+** to add a local photo, GIF or video or pass an export to the SDK. Updating preserves the user's own imports. The round badge product image stays in the interface.
 
 ## Integration contract
 
 - Use **one** integration and one foreground session at a time. Close it before switching between the screen and headless controls. React Native uses the native SDKs. Flutter shares their platform transports. Native apps do not need Flutter.
-- Download cloud artwork in your own app first. Supply a single JPEG or PNG, up to 32 MiB, 64 MP and 16,384 pixels per side. Use a smaller export for mobile. Local processing corrects orientation, crops the center to a 360 × 360 JPEG, flattens transparency onto black and drops source metadata. Animated media and video are outside this release.
+- Download cloud artwork in your own app first. For stills, supply a JPEG or PNG, up to 32 MiB, 64 MP and 16,384 pixels per side. Use a smaller export for mobile. Local processing corrects orientation, crops the center to a 360 × 360 JPEG, flattens transparency onto black and drops source metadata.
 - Let the customer choose the printed Bluetooth address or official pairing QR code. Opening the screen does not send a file. A successful write callback means the transport reported completion. On timeout, inspect the badge before retrying.
-- Keep Bluetooth enabled even when offline. No Hype Muse login, cloud token or internet connection is needed for a local transfer. The default gallery is temporary. The Flutter demo opts into local storage for imports. Android may stage a temporary JPEG in app cache.
+- Keep Bluetooth enabled even when offline. No Hype Muse login, cloud token or internet connection is needed for a local transfer. The default gallery is temporary. The Flutter demo opts into local storage for imports. Android stages the outgoing file in app cache.
 - `partner` is an optional public campaign identifier with 1–48 ASCII letters, digits, underscores or hyphens. Never use a customer ID, phone number, badge address or email. Shopping needs internet. Purchases, commissions and order reporting belong to the store.
 
-Check out this repository at `v0.2.1`. In the following examples the host project contains `vendor/hype-muse-device-sdk`. Adjust relative paths for your layout.
+Check out this repository at `v0.3.0`. In the following examples the host project contains `vendor/hype-muse-device-sdk`. Adjust relative paths for your layout.
 
 ### iOS setup
+
+Before `pod install`, prepare the matching FFmpegKit binaries in the same checkout for Swift, React Native or Flutter. The included sample Podfiles do this automatically. From the host root run the following once per fresh checkout, including on CI.
+
+```sh
+ruby vendor/hype-muse-device-sdk/ios/prepare_media.rb
+```
+
+The script verifies archive checksums and can reuse local SwiftPM downloads. See [native dependencies](docs/vendor.md) before embedding FFmpegKit in a host that already uses it. Android resolves its dependency through Gradle.
 
 Use CocoaPods. Target iOS 15+ for Swift and Flutter, or at least 15.1 for the React Native sample. Set the host's deployment target accordingly. Include Bluetooth usage text in the host's Info.plist and camera and photo usage text for the Device screen.
 
@@ -137,7 +177,7 @@ The adapter targets React Native 0.81.x, checked with 0.81.5. Install the local 
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.1.tgz
+npm install ./hypemuse-device-0.3.0.tgz
 cd ios && pod install
 ```
 
@@ -164,26 +204,24 @@ The package remains at repository root. The sample uses Flutter 3.50.3. No separ
 ```yaml
 dependencies:
   hype_muse_device:
-    git:
-      url: https://github.com/Shuling-Technology/hype-muse-device-sdk.git
-      ref: v0.2.1
+    path: vendor/hype-muse-device-sdk
 ```
 
 ```dart
 import 'package:hype_muse_device/hype_muse_device.dart';
 
 await Navigator.of(context).push(MaterialPageRoute<void>(
-  builder: (_) => BadgeDevicePage(imageBytes: exportedPng, partner: 'studio'),
+  builder: (_) => BadgeDevicePage(imageBytes: exportedBytes, partner: 'studio'),
 ));
 ```
 
-The existing `showBadgeSheet(context: context, imageBytes: exportedPng)` remains available. For a single headless transfer use the following. It disconnects automatically.
+The existing `showBadgeSheet(context: context, imageBytes: exportedBytes)` remains available. For a single headless transfer use the following. It disconnects automatically.
 
 ```dart
 final target = BadgeAddress.parse(code);
 if (target == null) return;
 await HypeMuseDevice.instance.send(
-  artwork: await BadgeArtwork.prepare(exportedPng),
+  artwork: await BadgeArtwork.prepare(exportedBytes),
   device: target,
 );
 ```

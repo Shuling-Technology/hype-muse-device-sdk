@@ -1,6 +1,6 @@
 # Pixel Badge · Panduan integrasi
 
-[v0.2.1](../../README.md) · Bahasa Indonesia · [Contoh](#sdk)
+[v0.3.0](../../README.md) · Bahasa Indonesia · [Contoh](#sdk)
 
 Tambahkan pengiriman ke Pixel Badge pada menu ekspor. Galeri awal kosong. Ketuk + atau kirim gambar langsung dari aplikasi.
 
@@ -15,7 +15,22 @@ Unduh gambar ke ponsel terlebih dahulu. Gunakan JPEG atau PNG statis hingga 32 M
 Letakkan repositori di lokasi berikut dan pilih satu integrasi untuk setiap aplikasi.
 
 ```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+git clone --branch v0.3.0 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+```
+
+## Cara kerja
+
+[![Tonton panduan · Simulasi Bluetooth](../media/device-demo.gif)](../media/device-demo.mp4)
+
+[Tonton panduan · MP4 · 30 s](../media/device-demo.mp4) · Simulasi Bluetooth
+
+Gunakan + untuk memilih GIF atau video yang didukung dari ponsel atau kirim byte melalui API yang sama. Galeri menampilkan bingkai pertama. Ponsel membuat AVI tanpa suara secara luring hanya saat mengirim. Aktifkan Bluetooth hingga penyimpanan dikonfirmasi. Batas berkas sumber dan hasil masing-masing 32 MiB. Dukungan bergantung pada kodek. Di iOS jalankan skrip di bawah sebelum memasang pod.
+
+`GIF / MP4 / MOV / MKV / WebM / AVI / …` → `360 × 360 · 15 fps · MJPEG AVI · yuvj420p`
+
+```sh
+# iOS · Swift / Flutter / React Native
+ruby vendor/hype-muse-device-sdk/ios/prepare_media.rb
 ```
 
 ## SDK
@@ -85,7 +100,7 @@ Gunakan Base64 standar dengan padding tanpa awalan data URI. Pasang paket besert
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.1.tgz
+npm install ./hypemuse-device-0.3.0.tgz
 (cd ios && pod install)
 ```
 

@@ -1,6 +1,6 @@
 # Pixel Badge · সংযুক্তির নির্দেশিকা
 
-[v0.2.1](../../README.md) · বাংলা · [উদাহরণ](#sdk)
+[v0.3.0](../../README.md) · বাংলা · [উদাহরণ](#sdk)
 
 এক্সপোর্ট মেনুতে Pixel Badge-এ পাঠানোর বিকল্প যোগ করুন। শুরুতে গ্যালারি খালি থাকে। + চাপুন বা অ্যাপ থেকে ছবি দিন।
 
@@ -15,7 +15,22 @@
 রিপোজিটরি এখানে রাখুন এবং অ্যাপের জন্য একটি পদ্ধতি বেছে নিন।
 
 ```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+git clone --branch v0.3.0 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+```
+
+## কীভাবে কাজ করে
+
+[![ডেমো দেখুন · ব্লুটুথ সংযোগটি সিমুলেটেড](../media/device-demo.gif)](../media/device-demo.mp4)
+
+[ডেমো দেখুন · MP4 · 30 s](../media/device-demo.mp4) · ব্লুটুথ সংযোগটি সিমুলেটেড
+
++ দিয়ে ফোনের GIF বা সমর্থিত ভিডিও বাছুন অথবা একই API-তে ফাইলের বাইট দিন। গ্যালারিতে প্রথম ফ্রেম দেখা যায়। পাঠানোর সময় ফোন অফলাইনে শব্দহীন AVI তৈরি করে। ব্লুটুথ চালু রেখে সংরক্ষণের নিশ্চয়তার জন্য অপেক্ষা করুন। মূল ও রূপান্তরিত ফাইলের প্রতিটির সীমা 32 MiB। কোডেক অনুযায়ী সমর্থন বদলায়। iOS-এ পড ইনস্টলের আগে নিচের কমান্ড চালান।
+
+`GIF / MP4 / MOV / MKV / WebM / AVI / …` → `360 × 360 · 15 fps · MJPEG AVI · yuvj420p`
+
+```sh
+# iOS · Swift / Flutter / React Native
+ruby vendor/hype-muse-device-sdk/ios/prepare_media.rb
 ```
 
 ## SDK
@@ -85,7 +100,7 @@ data URI উপসর্গ বাদ দিয়ে প্যাডিংস�
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.1.tgz
+npm install ./hypemuse-device-0.3.0.tgz
 (cd ios && pod install)
 ```
 

@@ -1,6 +1,6 @@
 # Pixel Badge · Integration guide
 
-[v0.2.1](../../README.md) · English (UK) · [Examples](#sdk)
+[v0.3.0](../../README.md) · English (UK) · [Examples](#sdk)
 
 Add Send to Pixel Badge to the export menu. The gallery starts empty. Tap + to choose a favourite image or pass artwork from your app.
 
@@ -15,7 +15,22 @@ Download the still image to the phone first. JPEG and PNG files are limited to 3
 Check out this version in the following directory. Choose one integration per app.
 
 ```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+git clone --branch v0.3.0 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+```
+
+## How it works
+
+[![Watch the walkthrough · Simulated Bluetooth](../media/device-demo.gif)](../media/device-demo.mp4)
+
+[Watch the walkthrough · MP4 · 30 s](../media/device-demo.mp4) · Simulated Bluetooth
+
+Choose a local GIF or supported video with +, or pass its bytes through the same API. The gallery shows the first frame. Only on send does the phone create a silent AVI offline. Keep Bluetooth on and wait for write confirmation. The source and output must each fit within 32 MiB. Codec support varies. For iOS, run the script below before installing pods.
+
+`GIF / MP4 / MOV / MKV / WebM / AVI / …` → `360 × 360 · 15 fps · MJPEG AVI · yuvj420p`
+
+```sh
+# iOS · Swift / Flutter / React Native
+ruby vendor/hype-muse-device-sdk/ios/prepare_media.rb
 ```
 
 ## SDK
@@ -85,7 +100,7 @@ Use standard padded Base64 with no data URI prefix. Rebuild the native app after
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.1.tgz
+npm install ./hypemuse-device-0.3.0.tgz
 (cd ios && pod install)
 ```
 

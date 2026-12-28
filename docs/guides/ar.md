@@ -1,6 +1,6 @@
 # Pixel Badge · دليل التكامل
 
-[v0.2.1](../../README.md) · العربية · [أمثلة](#sdk)
+[v0.3.0](../../README.md) · العربية · [أمثلة](#sdk)
 
 أضف خيار الإرسال إلى Pixel Badge في قائمة التصدير. يبدأ المعرض فارغًا. اضغط على + أو مرّر الصورة من تطبيقك.
 
@@ -15,7 +15,22 @@
 ضع المستودع في هذا المسار واختر طريقة تكامل واحدة للتطبيق.
 
 ```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+git clone --branch v0.3.0 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+```
+
+## آلية العمل
+
+[![شاهد العرض · اتصال بلوتوث محاكى](../media/device-demo.gif)](../media/device-demo.mp4)
+
+[شاهد العرض · MP4 · 30 s](../media/device-demo.mp4) · اتصال بلوتوث محاكى
+
+اختر ملف GIF أو فيديو مدعومًا من الهاتف عبر زر + أو مرّر البايتات عبر الواجهة نفسها. يظهر الإطار الأول في المعرض. عند الإرسال فقط يحوّل الهاتف الملف محليًا إلى AVI بلا صوت أو إنترنت. أبقِ البلوتوث مفعّلًا حتى تأكيد الحفظ. الحد الأقصى لكل ملف قبل التحويل وبعده 32 MiB. يعتمد الدعم على الترميز. في iOS شغّل الأمر أدناه قبل تثبيت الحزم.
+
+`GIF / MP4 / MOV / MKV / WebM / AVI / …` → `360 × 360 · 15 fps · MJPEG AVI · yuvj420p`
+
+```sh
+# iOS · Swift / Flutter / React Native
+ruby vendor/hype-muse-device-sdk/ios/prepare_media.rb
 ```
 
 ## SDK
@@ -85,7 +100,7 @@ fun transfer(bytes: ByteArray, code: String, finished: (Throwable?) -> Unit) {
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.1.tgz
+npm install ./hypemuse-device-0.3.0.tgz
 (cd ios && pod install)
 ```
 

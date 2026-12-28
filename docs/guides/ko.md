@@ -1,6 +1,6 @@
 # Pixel Badge · 연동 가이드
 
-[v0.2.1](../../README.md) · 한국어 · [예제](#sdk)
+[v0.3.0](../../README.md) · 한국어 · [예제](#sdk)
 
 내보내기 메뉴에서 작품을 Pixel Badge로 보낼 수 있습니다. 처음에는 갤러리가 비어 있습니다. 더하기 버튼으로 사진을 추가하거나 앱에서 이미지를 전달하세요.
 
@@ -15,7 +15,22 @@
 저장소를 아래 위치에 놓고 앱에 맞는 연동 방식 하나를 선택하세요.
 
 ```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+git clone --branch v0.3.0 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+```
+
+## 작동 방식
+
+[![사용 영상 보기 · 블루투스 연결은 모의 시연입니다](../media/device-demo.gif)](../media/device-demo.mp4)
+
+[사용 영상 보기 · MP4 · 30 s](../media/device-demo.mp4) · 블루투스 연결은 모의 시연입니다
+
+＋로 기기에 저장된 GIF나 지원되는 영상을 선택하거나 같은 API에 파일 바이트를 전달하세요. 가져올 때 첫 프레임만 표시하고 보낼 때 휴대폰에서 오프라인으로 무음 AVI를 만듭니다. 블루투스를 켜 두고 저장 확인을 기다리세요. 원본과 출력은 각각 최대 32 MiB이며 코덱에 따라 지원 여부가 달라집니다. iOS에서는 Pod 설치 전에 아래 명령을 실행하세요.
+
+`GIF / MP4 / MOV / MKV / WebM / AVI / …` → `360 × 360 · 15 fps · MJPEG AVI · yuvj420p`
+
+```sh
+# iOS · Swift / Flutter / React Native
+ruby vendor/hype-muse-device-sdk/ios/prepare_media.rb
 ```
 
 ## SDK
@@ -85,7 +100,7 @@ data URI 접두사 없이 패딩을 포함한 표준 Base64를 사용하세요. 
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.1.tgz
+npm install ./hypemuse-device-0.3.0.tgz
 (cd ios && pod install)
 ```
 

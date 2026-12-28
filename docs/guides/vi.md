@@ -1,6 +1,6 @@
 # Pixel Badge · Hướng dẫn tích hợp
 
-[v0.2.1](../../README.md) · Tiếng Việt · [Ví dụ](#sdk)
+[v0.3.0](../../README.md) · Tiếng Việt · [Ví dụ](#sdk)
 
 Thêm tùy chọn gửi đến Pixel Badge vào trình đơn xuất ảnh. Thư viện ban đầu trống. Nhấn + hoặc truyền ảnh từ ứng dụng.
 
@@ -15,7 +15,22 @@ Tải ảnh xuống điện thoại trước. Hỗ trợ JPEG hoặc PNG tĩnh t
 Đặt kho mã ở đường dẫn dưới đây và chọn một cách tích hợp cho ứng dụng.
 
 ```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+git clone --branch v0.3.0 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+```
+
+## Cách hoạt động
+
+[![Xem hướng dẫn · Mô phỏng Bluetooth](../media/device-demo.gif)](../media/device-demo.mp4)
+
+[Xem hướng dẫn · MP4 · 30 s](../media/device-demo.mp4) · Mô phỏng Bluetooth
+
+Nhấn + để chọn GIF hoặc video được hỗ trợ trên điện thoại hoặc truyền dữ liệu qua cùng API. Thư viện hiển thị khung hình đầu tiên. Chỉ khi gửi, điện thoại mới tạo AVI không âm thanh khi ngoại tuyến. Bật Bluetooth cho đến khi có xác nhận ghi. Tệp nguồn và đầu ra mỗi tệp tối đa 32 MiB. Khả năng hỗ trợ tùy bộ giải mã. Với iOS, chạy lệnh bên dưới trước khi cài đặt pod.
+
+`GIF / MP4 / MOV / MKV / WebM / AVI / …` → `360 × 360 · 15 fps · MJPEG AVI · yuvj420p`
+
+```sh
+# iOS · Swift / Flutter / React Native
+ruby vendor/hype-muse-device-sdk/ios/prepare_media.rb
 ```
 
 ## SDK
@@ -85,7 +100,7 @@ Dùng Base64 chuẩn có ký tự đệm, bỏ tiền tố data URI. Cài gói v
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.1.tgz
+npm install ./hypemuse-device-0.3.0.tgz
 (cd ios && pod install)
 ```
 

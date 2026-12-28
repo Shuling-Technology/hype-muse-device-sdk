@@ -1,6 +1,6 @@
 # Pixel Badge · Руководство по интеграции
 
-[v0.2.1](../../README.md) · Русский · [Примеры](#sdk)
+[v0.3.0](../../README.md) · Русский · [Примеры](#sdk)
 
 Добавьте отправку на Pixel Badge в меню экспорта. При первом запуске галерея пуста. Нажмите «+» или передайте изображение из приложения.
 
@@ -15,7 +15,22 @@
 Поместите репозиторий в указанный каталог и выберите один способ интеграции.
 
 ```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+git clone --branch v0.3.0 --depth 1 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+```
+
+## Как это работает
+
+[![Посмотреть видео · Имитация Bluetooth](../media/device-demo.gif)](../media/device-demo.mp4)
+
+[Посмотреть видео · MP4 · 30 s](../media/device-demo.mp4) · Имитация Bluetooth
+
+Нажмите + и выберите GIF или поддерживаемое видео на телефоне либо передайте байты через тот же API. В галерее виден первый кадр. Только при отправке телефон без интернета создаёт AVI без звука. Не выключайте Bluetooth до подтверждения записи. Исходный и готовый файлы должны быть не больше 32 МиБ каждый. Поддержка зависит от кодека. Для iOS выполните скрипт до установки зависимостей CocoaPods.
+
+`GIF / MP4 / MOV / MKV / WebM / AVI / …` → `360 × 360 · 15 fps · MJPEG AVI · yuvj420p`
+
+```sh
+# iOS · Swift / Flutter / React Native
+ruby vendor/hype-muse-device-sdk/ios/prepare_media.rb
 ```
 
 ## SDK
@@ -85,7 +100,7 @@ fun transfer(bytes: ByteArray, code: String, finished: (Throwable?) -> Unit) {
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.1.tgz
+npm install ./hypemuse-device-0.3.0.tgz
 (cd ios && pod install)
 ```
 
