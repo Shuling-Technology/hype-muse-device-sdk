@@ -4,6 +4,9 @@ project = Xcodeproj::Project.new('BadgeSwift.xcodeproj')
 app = project.new_target(:application, 'BadgeSwift', :ios, '15.0')
 tests = project.new_target(:unit_test_bundle, 'BadgeTests', :ios, '15.0')
 tests.add_dependency(app)
+privacy = project.main_group.new_file('../InfoPlist.xcstrings')
+privacy.last_known_file_type = 'text.json.xcstrings'
+app.resources_build_phase.add_file_reference(privacy)
 {app => 'Demo.swift', tests => 'Tests.swift'}.each do |target, source|
   target.source_build_phase.add_file_reference(project.main_group.new_file(source))
   target.build_configurations.each do |config|

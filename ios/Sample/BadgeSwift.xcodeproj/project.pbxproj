@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B21A0C49C2214713A92E0001 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B21A0C49C2214713A92E0002 /* InfoPlist.xcstrings */; };
 		01E32668FFD43095A994B16A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 53F569C3152C526880FD0459 /* Foundation.framework */; };
 		2539955164CDF64B7EF15CA9 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 53F569C3152C526880FD0459 /* Foundation.framework */; };
 		5D6821439B600B17F0425B50 /* Demo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91B0EAE68ED68167F946B16D /* Demo.swift */; };
@@ -26,6 +27,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		B21A0C49C2214713A92E0002 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = InfoPlist.xcstrings; path = "../InfoPlist.xcstrings"; sourceTree = SOURCE_ROOT; };
 		0869B94980C0467E93AB97A0 /* BadgeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BadgeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		31E4CB29A815170A8256F2DF /* BadgeSwift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BadgeSwift.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		53F569C3152C526880FD0459 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
@@ -66,6 +68,7 @@
 			children = (
 				904EAC40D113C2D2B3A310DE /* Products */,
 				693DF729A3B8F42097856A43 /* Frameworks */,
+				B21A0C49C2214713A92E0002 /* InfoPlist.xcstrings */,
 				91B0EAE68ED68167F946B16D /* Demo.swift */,
 				613BCB131A0B50EA560BDC2C /* Tests.swift */,
 				F112D59F26530CEED1AF8113 /* Pods */,
@@ -168,6 +171,24 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				"zh-Hans",
+				"zh-Hant",
+				"ja",
+				"ko",
+				"fr",
+				"es",
+				"de",
+				"it",
+				"pt",
+				"ru",
+				"ar",
+				"hi",
+				"bn",
+				"id",
+				"th",
+				"tr",
+				"vi",
+				"en-GB",
 				Base,
 			);
 			mainGroup = 033BDE700EC2D5BB0AD41E2F;
@@ -188,6 +209,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B21A0C49C2214713A92E0001 /* InfoPlist.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

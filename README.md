@@ -1,6 +1,10 @@
 # Hype Muse Device SDK
 
-**Partner integration preview · v0.2.0** · [中文接入说明](docs/zh-CN.md) · [Hardware checklist](docs/acceptance.md) · [Vendor terms](docs/vendor.md)
+**Partner integration preview · v0.2.1** · [Hardware checklist](docs/acceptance.md) · [Vendor terms](docs/vendor.md)
+
+### Integration guides
+
+[English (US)](README.md) · [English (UK)](docs/guides/en-GB.md) · [简体中文](docs/zh-CN.md) · [繁體中文](docs/guides/zh-Hant.md) · [日本語](docs/guides/ja.md) · [한국어](docs/guides/ko.md) · [Español](docs/guides/es.md) · [Français](docs/guides/fr.md) · [Deutsch](docs/guides/de.md) · [Italiano](docs/guides/it.md) · [Português](docs/guides/pt.md) · [العربية](docs/guides/ar.md) · [हिन्दी](docs/guides/hi.md) · [বাংলা](docs/guides/bn.md) · [Bahasa Indonesia](docs/guides/id.md) · [Русский](docs/guides/ru.md) · [ไทย](docs/guides/th.md) · [Türkçe](docs/guides/tr.md) · [Tiếng Việt](docs/guides/vi.md)
 
 Add **Send to Pixel Badge** to a creative app. Pass a local image, let the customer pick their badge, and deliver the artwork over Bluetooth. The partner controls navigation. The optional [product link](https://hype-muse.com/product/pixel-badge/) opens on a user tap.
 
@@ -13,6 +17,17 @@ Add **Send to Pixel Badge** to a creative app. Pass a local image, let the custo
 
 The Device screen includes a round preview, local gallery, QR or manual pairing, connection and write status, a store link and a fixed Connect / Disconnect button. Headless mode leaves the UI to the host. Platform permission dialogs can still appear.
 
+## Languages and photos
+
+The Device screen supports 19 locale options, including both Chinese scripts and US and UK English. The guides above cover built-in and headless integration. Pick the host language before opening Device. An unsupported locale falls back to English.
+
+- SwiftUI follows the environment locale. For UIKit or React Native, enable the supported languages in the iOS target. Adapt the [localized permission descriptions](ios/InfoPlist.xcstrings) to the host app. The host controls system prompts.
+- Android uses the app configuration. Keep the SDK languages when filtering app resources and enable `android:supportsRtl="true"` for Arabic.
+- React Native opens the native screen. For custom controls, `badgeLabels('zh-Hant')` or `badgeLabels()` returns localized labels. Use stable error codes to translate custom errors.
+- Flutter follows the nearest `Localizations`. Include the Flutter SDK package `flutter_localizations`, set `supportedLocales: BadgeText.supportedLocales` and `localizationsDelegates: GlobalMaterialLocalizations.delegates` on the host MaterialApp, or use the host's existing locale setup. See the [demo](example/lib/main.dart).
+
+A fresh install has an empty gallery. Tap **+** to add a local image or pass an export to the SDK. Updating preserves the user's own imports. The round badge product image stays in the interface.
+
 ## Integration contract
 
 - Use **one** integration and one foreground session at a time. Close it before switching between the screen and headless controls. React Native uses the native SDKs. Flutter shares their platform transports. Native apps do not need Flutter.
@@ -21,7 +36,7 @@ The Device screen includes a round preview, local gallery, QR or manual pairing,
 - Keep Bluetooth enabled even when offline. No Hype Muse login, cloud token or internet connection is needed for a local transfer. The default gallery is temporary. The Flutter demo opts into local storage for imports. Android may stage a temporary JPEG in app cache.
 - `partner` is an optional public campaign identifier with 1–48 ASCII letters, digits, underscores or hyphens. Never use a customer ID, phone number, badge address or email. Shopping needs internet. Purchases, commissions and order reporting belong to the store.
 
-Check out this repository at `v0.2.0`. In the following examples the host project contains `vendor/hype-muse-device-sdk`. Adjust relative paths for your layout.
+Check out this repository at `v0.2.1`. In the following examples the host project contains `vendor/hype-muse-device-sdk`. Adjust relative paths for your layout.
 
 ### iOS setup
 
@@ -122,7 +137,7 @@ The adapter targets React Native 0.81.x, checked with 0.81.5. Install the local 
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.0.tgz
+npm install ./hypemuse-device-0.2.1.tgz
 cd ios && pod install
 ```
 
@@ -151,7 +166,7 @@ dependencies:
   hype_muse_device:
     git:
       url: https://github.com/Shuling-Technology/hype-muse-device-sdk.git
-      ref: v0.2.0
+      ref: v0.2.1
 ```
 
 ```dart
@@ -174,6 +189,10 @@ await HypeMuseDevice.instance.send(
 ```
 
 For a batch, use `final session = await HypeMuseDevice.instance.connect(target)`, await each `session.send(artwork)` and `await session.disconnect()` in `finally`. Run `flutter pub get && flutter test` at the root, then `cd example && flutter test && flutter run`.
+
+## Maintaining translations
+
+Edit [the source catalogs](localization), run `node tool/localize.js` and commit the generated resources. Use `node tool/localize.js --check` to verify the Flutter, Swift, Android and RN resources match. The Apple permission catalog belongs to the sample apps. Hosts should declare only the permissions they need.
 
 ## Before distribution
 

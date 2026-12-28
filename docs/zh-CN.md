@@ -1,6 +1,8 @@
 # Hype Muse Device SDK 接入指南
 
-**v0.2.0 · 合作接入预览版**
+**v0.2.1 · 合作接入预览版**
+
+[全部语言与接入指南](../README.md#integration-guides)
 
 合作 App 可在导出菜单增加「发送到 Pixel Badge」。用户选好作品、确认目标徽章后，通过蓝牙发送。无需 Hype Muse 账号。使用和分发需另行取得授权，详见[仓库许可](../LICENSE)。购买入口由用户主动点击，打开官网时需要联网。
 
@@ -13,6 +15,17 @@
 
 完整页面有圆形徽章预览、作品网格、扫码或手动配对、蓝牙状态、发送反馈、购物入口和底部固定的连接按钮。底部导航由合作 App 提供。无 UI 模式允许合作方沿用自己的页面，系统蓝牙授权弹窗仍可能出现。
 
+## 界面语言与照片
+
+Device 页面支持 19 个语言及地区选项。美式英语、英式英语、简体中文、繁体中文、日语、韩语、西班牙语、法语、德语、意大利语、葡萄牙语、阿拉伯语、印地语、孟加拉语、印尼语、俄语、泰语、土耳其语和越南语均可离线显示。未匹配的语言回退到英语。
+
+- SwiftUI 跟随宿主的环境语言。iOS 宿主需启用要支持的语言。可参考[示例权限文案](../ios/InfoPlist.xcstrings)配置蓝牙、相机和照片用途。
+- Android 跟随应用语言。打包时保留各语言资源，使用阿拉伯语时在 application 启用 `android:supportsRtl="true"`。
+- React Native 打开对应系统的原生页面。自定义页面可以用 `badgeLabels('zh-Hant')` 读取繁体文案，也可调用 `badgeLabels()` 自动选择。无界面模式的错误码保持不变。
+- Flutter 跟随最近的 `Localizations`。在宿主中引入 Flutter SDK 的 `flutter_localizations`，配置 `supportedLocales: BadgeText.supportedLocales` 和 `localizationsDelegates: GlobalMaterialLocalizations.delegates`。参考[示例](../example/lib/main.dart)。
+
+首次安装时作品库为空，点击「＋」自行添加本地照片，或由合作 App 直接传入作品。更新后保留已有的个人导入记录和徽章产品外观图。
+
 ## 接入约定
 
 - 同一个宿主只选择一种接入方式引入原生库。React Native 复用 Swift 和 Kotlin 实现。Flutter 保留独立插件入口，两端分别共用相应的底层蓝牙传输代码。
@@ -23,7 +36,7 @@
 
 ## 原生环境
 
-将本仓库的 `v0.2.0` 放在宿主的 `vendor/hype-muse-device-sdk`。下文以宿主包含 `ios/`、`android/` 子目录为例。实际项目可调整相对路径。
+将本仓库的 `v0.2.1` 放在宿主的 `vendor/hype-muse-device-sdk`。下文以宿主包含 `ios/`、`android/` 子目录为例。实际项目可调整相对路径。
 
 ### iOS
 
@@ -99,7 +112,7 @@ client.connect(code) { error ->
 
 ```sh
 npm pack ./vendor/hype-muse-device-sdk/react-native
-npm install ./hypemuse-device-0.2.0.tgz
+npm install ./hypemuse-device-0.2.1.tgz
 cd ios && pod install
 ```
 
@@ -128,7 +141,7 @@ dependencies:
   hype_muse_device:
     git:
       url: https://github.com/Shuling-Technology/hype-muse-device-sdk.git
-      ref: v0.2.0
+      ref: v0.2.1
 ```
 
 ```dart

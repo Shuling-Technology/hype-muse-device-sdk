@@ -1,7 +1,7 @@
 # Pixel Badge demo
 
-Run `flutter pub get` and `flutter run` in this directory. Set your own signing team and bundle ID for iPhone development.
+Run `flutter pub get` and `flutter run` from this directory. Select your signing team and bundle ID for iOS hardware.
 
-Choose a JPEG or PNG, tap **Send to Pixel Badge**, and preview the crop. Enter the badge address or scan its QR code. Press **Connect & send** and check the device album. Use **Get a Pixel Badge** to test the external product link separately.
+A new install starts with an empty gallery. Tap **+** to choose a JPEG or PNG on the phone. Tap a thumbnail to preview it, then choose **Connect & send**. Scan the badge QR code or enter its address. Verify the photo in the badge album. The example keeps personal imports in app-private storage across launches.
 
-A creator app can pass its exported artwork directly and omit the gallery picker. The sample's camera and picker permissions belong to the sample app.
+The Device screen follows the host language. See the [19 language options and integration guides](../README.md#integration-guides) for the full screen and headless APIs.

@@ -4,7 +4,7 @@ Use a spare badge with room for new files and a test image you have permission t
 
 Run both modes for each supported host. Record Swift on iOS, Kotlin on Android, React Native on both and Flutter on both. Use separate sessions to avoid sharing a connection.
 
-1. Choose a landscape image, a portrait and a transparent PNG. Check centering, orientation and the black background. Confirm the preview matches the round crop.
+1. Verify an empty gallery on a new install, and retained personal imports after an upgrade. Choose a landscape image, a portrait and a transparent PNG. Check centering, orientation and the black background. Confirm the preview matches the round crop.
 2. With Wi-Fi and mobile data off, keep Bluetooth enabled. Enter the address printed on the badge. Confirm the selected artwork appears in its album after completion. Repeat with its QR code.
 3. Deny Bluetooth and camera permissions separately. Confirm manual entry and closing the scanner work. A denied Bluetooth permission must not report success.
 4. Use a second badge nearby. Confirm only the selected badge receives a file. Reject non-device QR codes without navigating to their URLs.
@@ -12,5 +12,6 @@ Run both modes for each supported host. Record Swift on iOS, Kotlin on Android, 
 6. Restore internet, press the shopping cart or **Buy on website** and verify the official product page and the partner UTM slug. No purchase is needed.
 7. Close the full Device screen and reconnect with the headless API. Send a second image. Verify the result callback resolves only after the write completes. Disconnect and confirm an unpaired send fails.
 8. For RN, use the packaged adapter in a native rebuild, confirm all five methods are linked, then deny nearby device access on Android. Confirm cancellation, back navigation and a new session work after returning to the partner app.
+9. Switch the app between English, Traditional Chinese and Arabic. Confirm the QR camera fallback, manual address, Bluetooth status, connection controls and send result use the selected language. Verify the Arabic layout mirrors while the hexadecimal address reads left to right.
 
 Record phone model, OS, badge firmware, transfer time and outcome. Exclude customer images, QR payloads and Bluetooth addresses from shared logs.
