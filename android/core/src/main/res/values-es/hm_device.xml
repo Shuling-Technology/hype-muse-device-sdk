@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">Aceptar</string>
     <string name="hm_original" formatted="false">Se conservarán el original y las copias de la insignia.</string>
     <string name="hm_pair" formatted="false">Conectar insignia</string>
-    <string name="hm_photo" formatted="false">Elige un JPEG o PNG local de hasta 32 MiB.</string>
+    <string name="hm_photo" formatted="false">Elige un JPEG, PNG, GIF o vídeo compatible del teléfono. Máximo 32 MiB antes y después de convertirlo.</string>
     <string name="hm_point" formatted="false">Apunta la cámara al código QR del dispositivo</string>
     <string name="hm_preview" formatted="false">Vista previa</string>
     <string name="hm_remove" formatted="false">Quitar</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">Enviar a la insignia</string>
     <string name="hm_sending" formatted="false">Enviando…</string>
     <string name="hm_shop" formatted="false">Comprar Pixel Badge</string>
-    <string name="hm_tap" formatted="false">Toca una imagen para enviarla</string>
+    <string name="hm_tap" formatted="false">Toca una obra para enviarla</string>
     <string name="hm_wear" formatted="false">Lleva tu obra favorita</string>
 </resources>

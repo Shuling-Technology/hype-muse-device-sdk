@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">موافق</string>
     <string name="hm_original" formatted="false">ستبقى الصورة الأصلية والنسخ المحفوظة على الشارة.</string>
     <string name="hm_pair" formatted="false">توصيل الشارة</string>
-    <string name="hm_photo" formatted="false">اختر صورة JPEG أو PNG من هاتفك بحجم لا يتجاوز 32 MiB.</string>
+    <string name="hm_photo" formatted="false">اختر ملف JPEG أو PNG أو GIF أو فيديو مدعومًا من هاتفك. الحد الأقصى 32 MiB قبل التحويل وبعده.</string>
     <string name="hm_point" formatted="false">وجّه الكاميرا إلى رمز QR على جهازك</string>
     <string name="hm_preview" formatted="false">معاينة العمل</string>
     <string name="hm_remove" formatted="false">إزالة</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">إرسال إلى الشارة</string>
     <string name="hm_sending" formatted="false">جارٍ الإرسال…</string>
     <string name="hm_shop" formatted="false">شراء شارة Pixel Badge</string>
-    <string name="hm_tap" formatted="false">اضغط على صورة لإرسالها</string>
+    <string name="hm_tap" formatted="false">اضغط على العمل لإرساله</string>
     <string name="hm_wear" formatted="false">ارتدِ عملك الفني المفضل</string>
 </resources>

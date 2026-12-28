@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">OK</string>
     <string name="hm_original" formatted="false">Ảnh gốc và bản sao trên huy hiệu vẫn được giữ lại.</string>
     <string name="hm_pair" formatted="false">Kết nối huy hiệu</string>
-    <string name="hm_photo" formatted="false">Chọn ảnh JPEG hoặc PNG tối đa 32 MiB trên máy.</string>
+    <string name="hm_photo" formatted="false">Chọn JPEG, PNG, GIF hoặc video được hỗ trợ trên điện thoại. Tối đa 32 MiB cả trước và sau khi chuyển đổi.</string>
     <string name="hm_point" formatted="false">Hướng máy ảnh vào mã QR trên thiết bị</string>
     <string name="hm_preview" formatted="false">Xem trước</string>
     <string name="hm_remove" formatted="false">Xóa</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">Gửi đến huy hiệu</string>
     <string name="hm_sending" formatted="false">Đang gửi…</string>
     <string name="hm_shop" formatted="false">Mua Pixel Badge</string>
-    <string name="hm_tap" formatted="false">Chạm vào ảnh để gửi</string>
+    <string name="hm_tap" formatted="false">Chạm vào tác phẩm để gửi</string>
     <string name="hm_wear" formatted="false">Đeo tác phẩm bạn yêu thích</string>
 </resources>

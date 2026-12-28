@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">确定</string>
     <string name="hm_original" formatted="false">原图和徽章上已保存的副本都会保留。</string>
     <string name="hm_pair" formatted="false">连接徽章</string>
-    <string name="hm_photo" formatted="false">请选择不超过 32 MiB 的本地 JPEG 或 PNG 图片。</string>
+    <string name="hm_photo" formatted="false">请选择本地 JPEG、PNG、GIF 或可解码的视频。源文件和转换结果均不能超过 32 MiB。</string>
     <string name="hm_point" formatted="false">将相机对准设备上的二维码</string>
     <string name="hm_preview" formatted="false">预览作品</string>
     <string name="hm_remove" formatted="false">移除</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">发送到徽章</string>
     <string name="hm_sending" formatted="false">正在发送…</string>
     <string name="hm_shop" formatted="false">选购电子徽章</string>
-    <string name="hm_tap" formatted="false">轻点图片发送</string>
+    <string name="hm_tap" formatted="false">点按作品发送</string>
     <string name="hm_wear" formatted="false">把喜欢的作品戴在身上</string>
 </resources>

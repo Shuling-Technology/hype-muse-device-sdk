@@ -150,7 +150,7 @@ public final class BadgeClient: ObservableObject {
     }
   }
 
-  /// Sends one still and returns only after a write acknowledgement.
+  /// Sends a JPEG, PNG, GIF or local video and returns only after a write acknowledgement.
   public func send(_ data: Data) async throws {
     try await write(data, prepared: false)
   }
@@ -164,9 +164,10 @@ public final class BadgeClient: ObservableObject {
     guard state == .ready, driver != nil else {
       throw BadgeError("NOT_READY", "Connect a badge first.")
     }
-    try await perform(.writing, seconds: 120) { token in
+    let motion = !prepared && HMBMedia.isMotion(data)
+    try await perform(.writing, seconds: motion ? 900 : 120) { token in
       DispatchQueue.global(qos: .userInitiated).async { [weak self] in
-        let encoded = Result { prepared ? data : try BadgePhoto.prepare(data) }
+        let encoded = Result { (prepared || motion) ? data : try BadgePhoto.prepare(data) }
         DispatchQueue.main.async { [weak self] in
           guard let self = self, self.operation == token, let transport = self.driver else {
             return
@@ -175,7 +176,7 @@ public final class BadgeClient: ObservableObject {
             self.finish(.failure(BadgeError("INVALID_PHOTO", "Choose a local JPEG or PNG.")))
             return
           }
-          transport.write(bytes, address: self.target) { [weak self] result in
+          let reply: HMBReply = { [weak self] result in
             DispatchQueue.main.async {
               guard let self = self, self.operation == token else { return }
               if let error = result as? NSError {
@@ -187,6 +188,8 @@ public final class BadgeClient: ObservableObject {
               }
             }
           }
+          if motion { transport.writeMotion(bytes, address: self.target, reply: reply) }
+          else { transport.write(bytes, address: self.target, reply: reply) }
         }
       }
     }

@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">OK</string>
     <string name="hm_original" formatted="false">Your original and any copies on the badge will stay in place.</string>
     <string name="hm_pair" formatted="false">Connect badge</string>
-    <string name="hm_photo" formatted="false">Choose a local JPEG or PNG up to 32 MiB.</string>
+    <string name="hm_photo" formatted="false">Choose a local JPEG, PNG, GIF or supported video. Input and output must each fit within 32 MiB.</string>
     <string name="hm_point" formatted="false">Point your camera at the QR code on your device</string>
     <string name="hm_preview" formatted="false">Preview artwork</string>
     <string name="hm_remove" formatted="false">Remove</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">Send to badge</string>
     <string name="hm_sending" formatted="false">Sending…</string>
     <string name="hm_shop" formatted="false">Shop Pixel Badge</string>
-    <string name="hm_tap" formatted="false">Tap an image to send</string>
+    <string name="hm_tap" formatted="false">Tap artwork to send</string>
     <string name="hm_wear" formatted="false">Wear your favourite work</string>
 </resources>

@@ -8,7 +8,7 @@ function photo(value) {
   if (typeof value !== 'string' || !value.length || value.length > 44739244 ||
       value.length % 4 || /[^a-zA-Z0-9+/=]/.test(value) ||
       value.slice(0, -2).includes('=') || /=.$/.test(value) && !value.endsWith('==')) {
-    fail('INVALID_PHOTO', 'Pass a local JPEG or PNG in standard padded Base64 without a URL prefix.');
+    fail('INVALID_PHOTO', 'Pass a local JPEG, PNG, GIF or video in standard padded Base64 without a URL prefix.');
   }
   return value;
 }

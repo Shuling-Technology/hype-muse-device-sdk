@@ -121,33 +121,48 @@ public final class BadgeTransport {
     }
 
     public void send(String address, byte[] jpeg, Result result) {
+        startWrite(address, jpeg, false, result);
+    }
+
+    public void sendMotion(String address, byte[] source, Result result) {
+        startWrite(address, source, true, result);
+    }
+
+    private void startWrite(String address, byte[] data, boolean motion, Result result) {
         if (pending != null || !connected(target) || !target.getAddress().equals(address)) {
             result.error("NOT_READY", "Badge is busy or disconnected", null);
             return;
         }
-        if (jpeg == null || jpeg.length > 1024 * 1024 || jpeg.length < 12) {
-            result.error("INVALID_PHOTO", "Expected a 360 x 360 JPEG", null);
+        if (motion ? !BadgeMedia.isMotion(data) : (data == null || data.length > 1024 * 1024 || data.length < 12)) {
+            result.error("INVALID_PHOTO", "Invalid media", null);
             return;
         }
-        Write task = new Write(target, result);
+        Write task = new Write(target, result, motion);
         pending = task;
         new Thread(() -> {
             try {
-                BitmapFactory.Options bounds = new BitmapFactory.Options();
-                bounds.inJustDecodeBounds = true;
-                BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length, bounds);
-                if (!"image/jpeg".equals(bounds.outMimeType) || bounds.outWidth != 360 ||
-                        bounds.outHeight != 360) throw new IllegalArgumentException();
                 if (!task.file.createNewFile()) throw new java.io.IOException();
                 task.created = true;
-                try (FileOutputStream output = new FileOutputStream(task.file)) {
-                    output.write(jpeg);
+                if (motion) {
+                    BadgeMedia.encodeClip(context.getCacheDir(), data, task.file);
+                } else {
+                    BitmapFactory.Options bounds = new BitmapFactory.Options();
+                    bounds.inJustDecodeBounds = true;
+                    BitmapFactory.decodeByteArray(data, 0, data.length, bounds);
+                    if (!"image/jpeg".equals(bounds.outMimeType) || bounds.outWidth != 360 ||
+                        bounds.outHeight != 360) throw new IllegalArgumentException();
+                    try (FileOutputStream output = new FileOutputStream(task.file)) { output.write(data); }
                 }
                 main.post(() -> writeFile(task));
-            } catch (Exception e) {
-                main.post(() -> finish(task, "Could not prepare photo"));
+            } catch (Exception | LinkageError e) {
+                main.post(() -> {
+                    if (task.created) task.file.delete();
+                    if (task != pending) return;
+                    pending = null;
+                    result.error("INVALID_PHOTO", "Unsupported or oversized media", null);
+                });
             }
-        }, "badge-photo").start();
+        }, "badge-media").start();
     }
 
     private final class Write implements OnFatFileProgressListener {
@@ -155,10 +170,10 @@ public final class BadgeTransport {
         final Result reply;
         final File file;
         volatile boolean created;
-        Write(BluetoothDevice device, Result reply) {
+        Write(BluetoothDevice device, Result reply, boolean motion) {
             this.device = device;
             this.reply = reply;
-            String name = "p" + UUID.randomUUID().toString().substring(0, 7) + ".jpg";
+            String name = "p" + UUID.randomUUID().toString().substring(0, 7) + (motion ? ".avi" : ".jpg");
             file = new File(context.getCacheDir(), name);
         }
         @Override public void onStart(String path) { onProgress(0); }
@@ -172,7 +187,7 @@ public final class BadgeTransport {
         @Override public void onStop(int code) {
             String error = code == FatFsErrCode.RES_OK ? null :
                 (code == FatFsErrCode.RES_TOO_BIG || code == 16660) ? "Device storage is full" :
-                "Badge could not save the photo (" + code + ")";
+                "Badge could not save the file (" + code + ")";
             main.post(() -> finish(this, error));
         }
     }

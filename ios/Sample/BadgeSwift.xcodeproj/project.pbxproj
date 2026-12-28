@@ -7,12 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B21A0C49C2214713A92E0001 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B21A0C49C2214713A92E0002 /* InfoPlist.xcstrings */; };
 		01E32668FFD43095A994B16A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 53F569C3152C526880FD0459 /* Foundation.framework */; };
 		2539955164CDF64B7EF15CA9 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 53F569C3152C526880FD0459 /* Foundation.framework */; };
 		5D6821439B600B17F0425B50 /* Demo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91B0EAE68ED68167F946B16D /* Demo.swift */; };
 		661ED73C352FB6A127EF6EE6 /* Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 613BCB131A0B50EA560BDC2C /* Tests.swift */; };
 		763CEBD123EE6F5B718DCFCF /* Pods_BadgeTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 709F49EA25E448ECFE698E5C /* Pods_BadgeTests.framework */; };
+		B21A0C49C2214713A92E0001 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B21A0C49C2214713A92E0002 /* InfoPlist.xcstrings */; };
 		E2B10EFF2EAA284137ADF8D0 /* Pods_BadgeSwift.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7569E8BD8941E2EBE2632FC0 /* Pods_BadgeSwift.framework */; };
 /* End PBXBuildFile section */
 
@@ -27,7 +27,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		B21A0C49C2214713A92E0002 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = InfoPlist.xcstrings; path = "../InfoPlist.xcstrings"; sourceTree = SOURCE_ROOT; };
 		0869B94980C0467E93AB97A0 /* BadgeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BadgeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		31E4CB29A815170A8256F2DF /* BadgeSwift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BadgeSwift.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		53F569C3152C526880FD0459 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
@@ -38,6 +37,7 @@
 		7569E8BD8941E2EBE2632FC0 /* Pods_BadgeSwift.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_BadgeSwift.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8D564E50037C6C2CEDCA85C9 /* Pods-BadgeSwift.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BadgeSwift.release.xcconfig"; path = "Target Support Files/Pods-BadgeSwift/Pods-BadgeSwift.release.xcconfig"; sourceTree = "<group>"; };
 		91B0EAE68ED68167F946B16D /* Demo.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Demo.swift; sourceTree = "<group>"; };
+		B21A0C49C2214713A92E0002 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = InfoPlist.xcstrings; path = ../InfoPlist.xcstrings; sourceTree = SOURCE_ROOT; };
 		C1934245715A2C22CC1E49D2 /* Pods-BadgeTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BadgeTests.debug.xcconfig"; path = "Target Support Files/Pods-BadgeTests/Pods-BadgeTests.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -173,21 +173,21 @@
 				en,
 				"zh-Hans",
 				"zh-Hant",
-				"ja",
-				"ko",
-				"fr",
-				"es",
-				"de",
-				"it",
-				"pt",
-				"ru",
-				"ar",
-				"hi",
-				"bn",
-				"id",
-				"th",
-				"tr",
-				"vi",
+				ja,
+				ko,
+				fr,
+				es,
+				de,
+				it,
+				pt,
+				ru,
+				ar,
+				hi,
+				bn,
+				id,
+				th,
+				tr,
+				vi,
 				"en-GB",
 				Base,
 			);
@@ -277,6 +277,14 @@
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/HypeMuse/JL_BLEKit.framework/JL_BLEKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/HypeMuse/JL_HashPair.framework/JL_HashPair",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/HypeMuse/JL_OTALib.framework/JL_OTALib",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/HypeMuse/ffmpegkit.framework/ffmpegkit",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/HypeMuse/libavcodec.framework/libavcodec",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/HypeMuse/libavdevice.framework/libavdevice",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/HypeMuse/libavfilter.framework/libavfilter",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/HypeMuse/libavformat.framework/libavformat",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/HypeMuse/libavutil.framework/libavutil",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/HypeMuse/libswresample.framework/libswresample",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/HypeMuse/libswscale.framework/libswscale",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
@@ -287,6 +295,14 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/JL_BLEKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/JL_HashPair.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/JL_OTALib.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ffmpegkit.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/libavcodec.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/libavdevice.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/libavfilter.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/libavformat.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/libavutil.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/libswresample.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/libswscale.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;

@@ -48,7 +48,8 @@ class BadgeActivity : ComponentActivity() {
 
     private val client by lazy { BadgeClient.shared(this) }
     private val io = Executors.newSingleThreadExecutor()
-    private val photos = mutableListOf<ByteArray>()
+    private data class Piece(val preview: ByteArray, val motion: ByteArray?)
+    private val photos = mutableListOf<Piece>()
     private lateinit var status: TextView
     private lateinit var hero: ImageView
     private lateinit var titleText: TextView
@@ -60,7 +61,7 @@ class BadgeActivity : ComponentActivity() {
     private lateinit var top: LinearLayout
     private var expanded = false
     private var saved: ByteArray? = null
-    private var selected: ByteArray? = null
+    private var selected: Piece? = null
     private var waitingAddress: String? = null
     private var ownsSession = false
     private var progress = 0.0
@@ -74,7 +75,7 @@ class BadgeActivity : ComponentActivity() {
     private val scan = registerForActivityResult(ScanContract()) { result ->
         result.contents?.let { pair(it) }
     }
-    private val picker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+    private val picker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) add { readLocal(uri) }
     }
 
@@ -147,13 +148,17 @@ class BadgeActivity : ComponentActivity() {
 
     private fun add(load:()->ByteArray) {
         io.execute {
-            val jpeg=runCatching { BadgePhoto.prepare(load()) }.getOrNull()
+            val piece = runCatching {
+                val data = load()
+                if (BadgeMedia.isMotion(data)) Piece(BadgeMedia.poster(cacheDir, data), data)
+                else Piece(BadgePhoto.prepare(data), null)
+            }.getOrNull()
             runOnUiThread {
                 if(isDestroyed || isFinishing) return@runOnUiThread
-                if(jpeg==null) toast(getString(R.string.hm_photo))
+                if(piece==null) toast(getString(R.string.hm_photo))
                 else {
-                    photos.add(0,jpeg)
-                    if(photos.size>32) photos.removeAt(photos.lastIndex)
+                    photos.add(0,piece)
+                    while (photos.size > 32 || photos.sumOf { it.preview.size + (it.motion?.size ?: 0) } > 64 * 1024 * 1024) photos.removeAt(photos.lastIndex)
                     refresh()
                 }
             }
@@ -201,15 +206,18 @@ class BadgeActivity : ComponentActivity() {
         tile(text("+",32).apply {
             circle("#24242C")
             contentDescription=getString(R.string.hm_add)
-            setOnClickListener { picker.launch("image/*") }
+            setOnClickListener { picker.launch(arrayOf("image/*", "video/*")) }
         })
-        for((i,bytes) in photos.withIndex()) tile(ImageView(this).apply {
+        for((i,piece) in photos.withIndex()) tile(ImageView(this).apply {
+            val bytes = piece.preview
+            if (piece.motion != null) foreground = getDrawable(android.R.drawable.ic_media_play)?.apply { setAlpha(215) }
+            foregroundGravity = Gravity.CENTER
             circle("#30333F")
             contentDescription=getString(R.string.hm_send) + " " + (i+1)
             setImageBitmap(BitmapFactory.decodeByteArray(bytes,0,bytes.size,BitmapFactory.Options().apply { inSampleSize=2 }))
             setOnClickListener {
-                if (client.state==BadgeClient.State.IDLE) { selected=bytes; ask() }
-                else if(client.state==BadgeClient.State.READY) send(bytes)
+                if (client.state==BadgeClient.State.IDLE) { selected=piece; ask() }
+                else if(client.state==BadgeClient.State.READY) send(piece)
             }
         })
     }
@@ -241,12 +249,14 @@ class BadgeActivity : ComponentActivity() {
         }
     }
 
-    private fun send(data: ByteArray) {
+    private fun send(piece: Piece) {
         expand(false)
-        client.sendPrepared(data){ error ->
-            if(error==null){ saved=data;render() }
+        val done: (BadgeException?) -> Unit = { error ->
+            if(error==null){ saved=piece.preview;render() }
             else toast(failure(error))
         }
+        if (piece.motion != null) client.send(piece.motion, done)
+        else client.sendPrepared(piece.preview, done)
     }
 
     private fun shop(){

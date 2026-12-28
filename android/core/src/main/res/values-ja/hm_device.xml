@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">OK</string>
     <string name="hm_original" formatted="false">元の画像とバッジに保存した画像は残ります。</string>
     <string name="hm_pair" formatted="false">バッジに接続</string>
-    <string name="hm_photo" formatted="false">端末内の 32 MiB 以下の JPEG または PNG を選択してください。</string>
+    <string name="hm_photo" formatted="false">端末の JPEG、PNG、GIF または対応動画を選んでください。変換前後の上限は各 32 MiB です。</string>
     <string name="hm_point" formatted="false">デバイスの QR コードにカメラを向けてください</string>
     <string name="hm_preview" formatted="false">作品をプレビュー</string>
     <string name="hm_remove" formatted="false">削除</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">バッジに送信</string>
     <string name="hm_sending" formatted="false">送信中…</string>
     <string name="hm_shop" formatted="false">Pixel Badge を購入</string>
-    <string name="hm_tap" formatted="false">画像をタップして送信</string>
+    <string name="hm_tap" formatted="false">作品をタップして送信</string>
     <string name="hm_wear" formatted="false">お気に入りの作品を身につけよう</string>
 </resources>

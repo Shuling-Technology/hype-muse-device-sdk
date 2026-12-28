@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">ঠিক আছে</string>
     <string name="hm_original" formatted="false">মূল ছবি এবং ব্যাজের কপি থেকে যাবে।</string>
     <string name="hm_pair" formatted="false">ব্যাজ সংযুক্ত করুন</string>
-    <string name="hm_photo" formatted="false">ফোন থেকে ৩২ MiB পর্যন্ত JPEG বা PNG বেছে নিন।</string>
+    <string name="hm_photo" formatted="false">ফোন থেকে JPEG, PNG, GIF বা সমর্থিত ভিডিও বাছুন। রূপান্তরের আগে ও পরে সর্বোচ্চ 32 MiB।</string>
     <string name="hm_point" formatted="false">ডিভাইসের QR কোডের দিকে ক্যামেরা ধরুন</string>
     <string name="hm_preview" formatted="false">প্রিভিউ</string>
     <string name="hm_remove" formatted="false">সরান</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">ব্যাজে পাঠান</string>
     <string name="hm_sending" formatted="false">পাঠানো হচ্ছে…</string>
     <string name="hm_shop" formatted="false">Pixel Badge কিনুন</string>
-    <string name="hm_tap" formatted="false">পাঠাতে ছবিতে ট্যাপ করুন</string>
+    <string name="hm_tap" formatted="false">পাঠাতে ছবিতে বা ভিডিওতে চাপুন</string>
     <string name="hm_wear" formatted="false">পছন্দের শিল্পকর্ম পরুন</string>
 </resources>

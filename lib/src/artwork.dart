@@ -2,20 +2,44 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
 
-/// A metadata-free device image. The preview uses exactly the bytes sent.
+/// A normalized still or a poster paired with a local GIF/video source.
 final class BadgeArtwork {
-  BadgeArtwork._(this.jpeg);
+  BadgeArtwork._(this.jpeg, [this.mediaBytes]);
+
+  /// Retained for local conversion only when the user sends it.
+  final Uint8List? mediaBytes;
+  bool get isMotion => mediaBytes != null;
 
   static const side = 360;
   final Uint8List jpeg;
 
-  /// Center crop a single still. Flatten transparency over black.
-  /// The caller retains its source. No user files are opened or persisted.
+  /// Crop stills locally. Only extract a JPEG poster for motion media.
   static Future<BadgeArtwork> prepare(Uint8List encoded) async {
     if (encoded.isEmpty || encoded.length > 32 * 1024 * 1024) {
-      throw const FormatException('Choose an image under 32 MiB.');
+      throw const FormatException('Choose local media up to 32 MiB.');
+    }
+    if (encoded.length < 6) throw const FormatException('Invalid local media.');
+    final prefix = String.fromCharCodes(encoded.take(6));
+    if (!prefix.startsWith('\xff\xd8') && !prefix.startsWith('\x89PNG')) {
+      final source = Uint8List.fromList(encoded).asUnmodifiableView();
+      try {
+        final poster = await const MethodChannel(
+          'com.hypemuse.device/v1',
+        ).invokeMethod<Uint8List>('motionPoster', {'mediaBytes': source});
+        if (poster != null && poster.isNotEmpty) {
+          return BadgeArtwork._(poster.asUnmodifiableView(), source);
+        }
+      } on PlatformException catch (error) {
+        if (error.code != 'INVALID_PHOTO') rethrow;
+      } on MissingPluginException {
+        // Preserve software decoding of stills in non-mobile hosts.
+      }
+      if (prefix == 'GIF87a' || prefix == 'GIF89a') {
+        throw const FormatException('GIF preview unavailable.');
+      }
     }
     final buffer = await ui.ImmutableBuffer.fromUint8List(encoded);
     ui.ImageDescriptor? descriptor;
@@ -41,7 +65,7 @@ final class BadgeArtwork {
     } on FormatException {
       rethrow;
     } on Exception {
-      throw const FormatException('Choose a decodable JPEG or PNG image.');
+      throw const FormatException('Choose a decodable photo, GIF or video.');
     } finally {
       codec?.dispose();
       descriptor?.dispose();

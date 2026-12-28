@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">OK</string>
     <string name="hm_original" formatted="false">Das Original und die Kopien auf dem Badge bleiben erhalten.</string>
     <string name="hm_pair" formatted="false">Badge verbinden</string>
-    <string name="hm_photo" formatted="false">Wähle eine lokale JPEG- oder PNG-Datei bis 32 MiB.</string>
+    <string name="hm_photo" formatted="false">Lokale JPEG-, PNG-, GIF- oder unterstützte Videodatei wählen. Vor und nach der Konvertierung jeweils höchstens 32 MiB.</string>
     <string name="hm_point" formatted="false">Richte die Kamera auf den QR-Code am Gerät</string>
     <string name="hm_preview" formatted="false">Vorschau</string>
     <string name="hm_remove" formatted="false">Entfernen</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">An Badge senden</string>
     <string name="hm_sending" formatted="false">Sende…</string>
     <string name="hm_shop" formatted="false">Pixel Badge kaufen</string>
-    <string name="hm_tap" formatted="false">Zum Senden ein Bild antippen</string>
+    <string name="hm_tap" formatted="false">Zum Senden auf ein Werk tippen</string>
     <string name="hm_wear" formatted="false">Trage dein Lieblingsmotiv</string>
 </resources>

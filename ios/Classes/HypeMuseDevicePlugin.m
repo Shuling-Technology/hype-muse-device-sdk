@@ -33,6 +33,19 @@
         [_transport start:address reply:reply];
     } else if ([call.method isEqualToString:@"disconnect"]) {
         [_transport disconnectCurrent:reply];
+    } else if ([call.method isEqualToString:@"motionPoster"] || [call.method isEqualToString:@"sendMotion"]) {
+        id arg = [call.arguments isKindOfClass:NSDictionary.class] ? call.arguments[@"mediaBytes"] : nil;
+        NSData *source = [arg isKindOfClass:FlutterStandardTypedData.class] ? [arg data] : NSData.data;
+        if ([call.method isEqualToString:@"sendMotion"]) {
+            [_transport writeMotion:source address:address reply:reply];
+        } else {
+            dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+                NSData *jpg = [HMBMedia render:source poster:YES];
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    result(jpg ? [FlutterStandardTypedData typedDataWithBytes:jpg] : nil);
+                });
+            });
+        }
     } else if ([call.method isEqualToString:@"sendPhoto"]) {
         id photo = [call.arguments isKindOfClass:NSDictionary.class] ? call.arguments[@"jpegBytes"] : nil;
         [_transport write:[photo isKindOfClass:FlutterStandardTypedData.class] ? [photo data] : NSData.data

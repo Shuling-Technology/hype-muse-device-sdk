@@ -15,7 +15,7 @@ import UIKit
   private static func decode(_ input: String) throws -> Data {
     guard !input.isEmpty, input.utf8.count <= 44_739_244,
       let data = Data(base64Encoded: input), data.count <= BadgePhoto.maxBytes
-    else { throw BadgeError("INVALID_PHOTO", "Invalid Base64 or photo larger than 32 MiB.") }
+    else { throw BadgeError("INVALID_PHOTO", "Invalid Base64 or media larger than 32 MiB.") }
     return data
   }
 

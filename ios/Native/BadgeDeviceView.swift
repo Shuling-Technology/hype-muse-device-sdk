@@ -8,6 +8,7 @@ private struct Piece: Identifiable {
   let id = UUID()
   let bytes: Data
   let preview: UIImage
+  let motion: Bool
 }
 
 private enum Panel: String, Identifiable {
@@ -224,7 +225,7 @@ private enum Panel: String, Identifiable {
           }
         } label: {
           Image(uiImage: piece.preview).resizable().aspectRatio(1, contentMode: .fit)
-            .clipShape(Circle()).overlay(
+            .clipShape(Circle()).overlay { if piece.motion { Image(systemName: "play.circle.fill").shadow(radius: 2) } }.overlay(
               Circle().stroke(saved?.id == piece.id ? pink : .white.opacity(0.15), lineWidth: 3))
         }.accessibilityLabel(tr("send"))
       }
@@ -259,10 +260,17 @@ private enum Panel: String, Identifiable {
   private func add(_ data: Data) {
     Task {
       do {
-        let jpeg = try await Task.detached { try BadgePhoto.prepare(data) }.value
+        let motion = HMBMedia.isMotion(data)
+        let jpeg = try await Task.detached {
+          if !motion { return try BadgePhoto.prepare(data) }
+          guard let frame = HMBMedia.render(data, poster: true) else {
+            throw BadgeError("INVALID_PHOTO", "Unsupported media.")
+          }
+          return frame
+        }.value
         guard let preview = UIImage(data: jpeg) else { return }
-        items.insert(Piece(bytes: jpeg, preview: preview), at: 0)
-        if items.count > 32 { items.removeLast() }
+        items.insert(Piece(bytes: motion ? data : jpeg, preview: preview, motion: motion), at: 0)
+        while items.count > 32 || items.reduce(0, { $0 + $1.bytes.count }) > 64 * 1024 * 1024 { items.removeLast() }
       } catch { self.error = BadgeText.failure(error, locale: locale) }
     }
   }
@@ -293,7 +301,8 @@ private enum Panel: String, Identifiable {
     transfer = Task {
       do {
         try Task.checkCancellation()
-        try await client.sendPrepared(piece.bytes)
+        if piece.motion { try await client.send(piece.bytes) }
+        else { try await client.sendPrepared(piece.bytes) }
         if client.state == .ready { saved = piece }
       } catch { self.error = BadgeText.failure(error, locale: locale) }
     }

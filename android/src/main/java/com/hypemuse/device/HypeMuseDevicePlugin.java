@@ -7,9 +7,11 @@ import io.flutter.plugin.common.MethodChannel;
 
 public final class HypeMuseDevicePlugin implements FlutterPlugin, MethodChannel.MethodCallHandler {
     private MethodChannel channel;
+    private java.io.File cache;
     private BadgeTransport transport;
 
     @Override public void onAttachedToEngine(FlutterPluginBinding binding) {
+        cache = binding.getApplicationContext().getCacheDir();
         channel = new MethodChannel(binding.getBinaryMessenger(), "com.hypemuse.device/v1");
         transport = new BadgeTransport(binding.getApplicationContext(), channel::invokeMethod);
         channel.setMethodCallHandler(this);
@@ -29,6 +31,14 @@ public final class HypeMuseDevicePlugin implements FlutterPlugin, MethodChannel.
             switch (call.method) {
                 case "getAndroidSdkVersion": result.success(Build.VERSION.SDK_INT); break;
                 case "connect": transport.connect(call.argument("address"), callback); break;
+                case "motionPoster":
+                    byte[] source = call.argument("mediaBytes");
+                    new Thread(() -> {
+                        try { result.success(BadgeMedia.poster(cache, source)); }
+                        catch (Exception | LinkageError e) { result.error("INVALID_PHOTO", "Unsupported media", null); }
+                    }, "badge-poster").start();
+                    break;
+                case "sendMotion": transport.sendMotion(call.argument("address"), call.argument("mediaBytes"), callback); break;
                 case "sendPhoto": transport.send(call.argument("address"), call.argument("jpegBytes"), callback); break;
                 case "disconnect": transport.disconnect(); result.success(true); break;
                 default: result.notImplemented();

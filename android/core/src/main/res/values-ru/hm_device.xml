@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">ОК</string>
     <string name="hm_original" formatted="false">Оригинал и копии на значке сохранятся.</string>
     <string name="hm_pair" formatted="false">Подключить значок</string>
-    <string name="hm_photo" formatted="false">Выберите на телефоне JPEG или PNG до 32 МиБ.</string>
+    <string name="hm_photo" formatted="false">Выберите на телефоне JPEG, PNG, GIF или поддерживаемое видео. До и после конвертации размер не должен превышать 32 МиБ.</string>
     <string name="hm_point" formatted="false">Наведите камеру на QR-код устройства</string>
     <string name="hm_preview" formatted="false">Предпросмотр</string>
     <string name="hm_remove" formatted="false">Убрать</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">Отправить на значок</string>
     <string name="hm_sending" formatted="false">Отправка…</string>
     <string name="hm_shop" formatted="false">Купить Pixel Badge</string>
-    <string name="hm_tap" formatted="false">Нажмите на фото для отправки</string>
+    <string name="hm_tap" formatted="false">Коснитесь работы для отправки</string>
     <string name="hm_wear" formatted="false">Носите любимую работу</string>
 </resources>

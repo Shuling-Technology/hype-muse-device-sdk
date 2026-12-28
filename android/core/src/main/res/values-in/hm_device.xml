@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">OK</string>
     <string name="hm_original" formatted="false">Foto asli dan salinan pada lencana tetap tersimpan.</string>
     <string name="hm_pair" formatted="false">Hubungkan lencana</string>
-    <string name="hm_photo" formatted="false">Pilih JPEG atau PNG di ponsel hingga 32 MiB.</string>
+    <string name="hm_photo" formatted="false">Pilih JPEG, PNG, GIF atau video yang didukung dari ponsel. Maksimum 32 MiB sebelum dan sesudah konversi.</string>
     <string name="hm_point" formatted="false">Arahkan kamera ke kode QR pada perangkat</string>
     <string name="hm_preview" formatted="false">Pratinjau</string>
     <string name="hm_remove" formatted="false">Hapus</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">Kirim ke lencana</string>
     <string name="hm_sending" formatted="false">Mengirim…</string>
     <string name="hm_shop" formatted="false">Beli Pixel Badge</string>
-    <string name="hm_tap" formatted="false">Ketuk gambar untuk mengirim</string>
+    <string name="hm_tap" formatted="false">Ketuk karya untuk mengirim</string>
     <string name="hm_wear" formatted="false">Kenakan karya favoritmu</string>
 </resources>

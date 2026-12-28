@@ -82,6 +82,7 @@ static BOOL JieliIsAlbumJPEG(NSData *data) {
 @property(nonatomic,assign) BOOL systemReady;
 @property(atomic,strong,nullable) HMBadgeWrite *albumUpload;
 @property(nonatomic,strong,nullable) HMBadgeWrite *unconfirmedWrite;
+@property(nonatomic,strong,nullable) NSUUID *encoding;
 // 待连接目标（归一化的 EDR/MAC/UUID）。官方 iOS 连接流程：扫描 → 按 mEdr 匹配到
 // BLE 实体 → connectEntity:（UUID）。仅当扫描无法解析出实体时才回退到 MAC 回连。
 @property(nonatomic,copy,nullable) NSString *pendingConnectAddress;
@@ -108,7 +109,34 @@ static BOOL JieliIsAlbumJPEG(NSData *data) {
         reply(HMBFailure(@"INVALID_PHOTO", @"Expected a 360 x 360 JPEG"));
         return;
     }
-    [self sendPhoto:data address:address result:reply];
+    [self sendMedia:data extension:@"jpg" address:address result:reply];
+}
+
+- (void)writeMotion:(NSData *)data address:(NSString *)address reply:(HMBReply)reply {
+    if (self.encoding || self.unconfirmedWrite || self.albumUpload) {
+        reply(HMBFailure(@"BUSY", @"Another write is pending"));
+        return;
+    }
+    if (![HMBMedia isMotion:data] || ![self canUploadTo:address]) {
+        reply(HMBFailure(@"INVALID_PHOTO", @"Select local media and connect the badge."));
+        return;
+    }
+    NSUUID *job = NSUUID.UUID;
+    self.encoding = job;
+    JL_EntityM *owner = self.currentEntity;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        NSData *clip = [HMBMedia render:data poster:NO];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (self.encoding != job) {
+                reply(HMBFailure(@"DISCONNECTED", @"Session ended."));
+                return;
+            }
+            self.encoding = nil;
+            if (!clip) reply(HMBFailure(@"INVALID_PHOTO", @"Unsupported or oversized media."));
+            else if (self.currentEntity != owner) reply(HMBFailure(@"DISCONNECTED", @"Session ended."));
+            else [self sendMedia:clip extension:@"avi" address:address result:reply];
+        });
+    });
 }
 
 - (void)initSdk {
@@ -382,6 +410,7 @@ static BOOL JieliIsAlbumJPEG(NSData *data) {
     self.connectTimeoutTimer = nil;
     [self.prepareTimeoutTimer invalidate];
     self.prepareTimeoutTimer = nil;
+    self.encoding = nil;
     self.currentEntity = nil;
     self.systemReady = NO;
     [self finishUpload:self.albumUpload error:@"Badge disconnected"];
@@ -473,8 +502,8 @@ static BOOL JieliIsAlbumJPEG(NSData *data) {
            entity.mCmdManager && [FatfsObject outputCmdManager] == entity.mCmdManager;
 }
 
-- (void)sendPhoto:(NSData *)data address:(NSString *)address result:(HMBReply)result {
-    if (self.unconfirmedWrite || self.albumUpload) {
+- (void)sendMedia:(NSData *)data extension:(NSString *)suffix address:(NSString *)address result:(HMBReply)result {
+    if (self.encoding || self.unconfirmedWrite || self.albumUpload) {
         result(HMBFailure(@"BUSY", @"Another write is pending"));
         return;
     }
@@ -484,7 +513,7 @@ static BOOL JieliIsAlbumJPEG(NSData *data) {
     }
     HMBadgeWrite *upload = [HMBadgeWrite new];
     upload.address = address;
-    upload.albumName = [NSString stringWithFormat:@"/p%07x.jpg", arc4random_uniform(0x10000000)];
+    upload.albumName = [NSString stringWithFormat:@"/p%07x.%@", arc4random_uniform(0x10000000), suffix];
     upload.reply = result;
     self.albumUpload = upload;
     __weak typeof(self) weakSelf = self;

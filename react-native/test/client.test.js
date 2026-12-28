@@ -69,3 +69,14 @@ test('host labels use locale variants and English fallback', () => {
   assert.equal(badgeLabels('de').device, 'Gerät');
   assert.equal(badgeLabels('fi').device, 'Device');
 });
+
+test('GIF and MP4 exports cross both bridges without replacing them with a still', async () => {
+  for (const os of ['ios', 'android']) {
+    const {badge, calls} = setup(os, 36);
+    for (const imageBase64 of ['R0lGODlh', 'AAAAFGZ0eXBpc29t']) {
+      await badge.open({imageBase64});
+      await badge.send(imageBase64);
+      assert.deepEqual(calls.splice(0), [['open', imageBase64, null], ['send', imageBase64]]);
+    }
+  }
+});

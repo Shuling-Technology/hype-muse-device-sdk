@@ -9,7 +9,7 @@
     "invalid": "رمز الشارة غير صالح.",
     "noAck": "لم يصل تأكيد. افحص الشارة قبل إعادة الإرسال.",
     "busy": "أغلق الاتصال الحالي أولًا.",
-    "photo": "اختر صورة JPEG أو PNG من هاتفك بحجم لا يتجاوز 32 MiB.",
+    "photo": "اختر ملف JPEG أو PNG أو GIF أو فيديو مدعومًا من هاتفك. الحد الأقصى 32 MiB قبل التحويل وبعده.",
     "lost": "انقطع اتصال الشارة."
   },
   "bn": {
@@ -22,7 +22,7 @@
     "invalid": "ব্যাজের কোড সঠিক নয়।",
     "noAck": "নিশ্চিত করা যায়নি। আবার পাঠানোর আগে ব্যাজ দেখুন।",
     "busy": "আগের সংযোগটি আগে বন্ধ করুন।",
-    "photo": "ফোন থেকে ৩২ MiB পর্যন্ত JPEG বা PNG বেছে নিন।",
+    "photo": "ফোন থেকে JPEG, PNG, GIF বা সমর্থিত ভিডিও বাছুন। রূপান্তরের আগে ও পরে সর্বোচ্চ 32 MiB।",
     "lost": "ব্যাজের সংযোগ বিচ্ছিন্ন হয়েছে।"
   },
   "de": {
@@ -35,7 +35,7 @@
     "invalid": "Ungültiger Badge-Code.",
     "noAck": "Keine Bestätigung. Prüfe vor dem erneuten Senden den Badge.",
     "busy": "Beende zuerst die aktuelle Verbindung.",
-    "photo": "Wähle eine lokale JPEG- oder PNG-Datei bis 32 MiB.",
+    "photo": "Lokale JPEG-, PNG-, GIF- oder unterstützte Videodatei wählen. Vor und nach der Konvertierung jeweils höchstens 32 MiB.",
     "lost": "Verbindung zum Badge getrennt."
   },
   "en-GB": {
@@ -48,7 +48,7 @@
     "invalid": "Invalid Pixel Badge code.",
     "noAck": "No confirmation received. Check the badge before retrying.",
     "busy": "Close the current session first.",
-    "photo": "Choose a local JPEG or PNG up to 32 MiB.",
+    "photo": "Choose a local JPEG, PNG, GIF or supported video. Input and output must each fit within 32 MiB.",
     "lost": "Badge disconnected."
   },
   "en": {
@@ -61,7 +61,7 @@
     "invalid": "Invalid Pixel Badge code.",
     "noAck": "No confirmation received. Check the badge before retrying.",
     "busy": "Close the current session first.",
-    "photo": "Choose a local JPEG or PNG up to 32 MiB.",
+    "photo": "Choose a local JPEG, PNG, GIF or supported video. Input and output must each fit within 32 MiB.",
     "lost": "Badge disconnected."
   },
   "es": {
@@ -74,7 +74,7 @@
     "invalid": "Código de insignia no válido.",
     "noAck": "Sin confirmación. Revisa la insignia antes de reintentar.",
     "busy": "Cierra la sesión actual primero.",
-    "photo": "Elige un JPEG o PNG local de hasta 32 MiB.",
+    "photo": "Elige un JPEG, PNG, GIF o vídeo compatible del teléfono. Máximo 32 MiB antes y después de convertirlo.",
     "lost": "Insignia desconectada."
   },
   "fr": {
@@ -87,7 +87,7 @@
     "invalid": "Code du badge invalide.",
     "noAck": "Aucune confirmation. Vérifiez le badge avant de réessayer.",
     "busy": "Fermez d’abord la session en cours.",
-    "photo": "Choisissez un JPEG ou PNG local de 32 Mio maximum.",
+    "photo": "Choisissez un JPEG, PNG, GIF ou une vidéo compatible sur le téléphone. Limite de 32 Mio avant et après conversion.",
     "lost": "Badge déconnecté."
   },
   "hi": {
@@ -100,7 +100,7 @@
     "invalid": "बैज का कोड अमान्य है।",
     "noAck": "पुष्टि नहीं मिली। फिर भेजने से पहले बैज देखें।",
     "busy": "पहले मौजूदा कनेक्शन बंद करें।",
-    "photo": "फ़ोन से 32 MiB तक की JPEG या PNG चुनें।",
+    "photo": "फ़ोन पर JPEG, PNG, GIF या समर्थित वीडियो चुनें। रूपांतरण से पहले और बाद में आकार 32 MiB तक हो सकता है।",
     "lost": "बैज डिस्कनेक्ट हो गया।"
   },
   "id": {
@@ -113,7 +113,7 @@
     "invalid": "Kode lencana tidak valid.",
     "noAck": "Belum ada konfirmasi. Periksa lencana sebelum mencoba lagi.",
     "busy": "Tutup koneksi saat ini dulu.",
-    "photo": "Pilih JPEG atau PNG di ponsel hingga 32 MiB.",
+    "photo": "Pilih JPEG, PNG, GIF atau video yang didukung dari ponsel. Maksimum 32 MiB sebelum dan sesudah konversi.",
     "lost": "Lencana terputus."
   },
   "it": {
@@ -126,7 +126,7 @@
     "invalid": "Codice del badge non valido.",
     "noAck": "Nessuna conferma. Verifica il badge prima di riprovare.",
     "busy": "Chiudi prima la connessione attuale.",
-    "photo": "Scegli un JPEG o PNG locale fino a 32 MiB.",
+    "photo": "Scegli un JPEG, PNG, GIF o video supportato sul telefono. Massimo 32 MiB prima e dopo la conversione.",
     "lost": "Badge disconnesso."
   },
   "ja": {
@@ -139,7 +139,7 @@
     "invalid": "バッジのコードが無効です。",
     "noAck": "応答がありません。再送前にバッジを確認してください。",
     "busy": "先に現在の接続を解除してください。",
-    "photo": "端末内の 32 MiB 以下の JPEG または PNG を選択してください。",
+    "photo": "端末の JPEG、PNG、GIF または対応動画を選んでください。変換前後の上限は各 32 MiB です。",
     "lost": "バッジとの接続が切れました。"
   },
   "ko": {
@@ -152,7 +152,7 @@
     "invalid": "유효하지 않은 배지 코드입니다.",
     "noAck": "응답이 없습니다. 다시 보내기 전에 배지를 확인하세요.",
     "busy": "먼저 현재 연결을 종료하세요.",
-    "photo": "기기에서 32 MiB 이하의 JPEG 또는 PNG를 선택하세요.",
+    "photo": "기기에서 JPEG, PNG, GIF 또는 지원되는 동영상을 선택하세요. 변환 전후 모두 32 MiB 이하여야 합니다.",
     "lost": "배지 연결이 끊겼습니다."
   },
   "pt": {
@@ -165,7 +165,7 @@
     "invalid": "Código do broche inválido.",
     "noAck": "Sem confirmação. Verifique o broche antes de tentar de novo.",
     "busy": "Encerre primeiro a conexão atual.",
-    "photo": "Escolha um JPEG ou PNG local de até 32 MiB.",
+    "photo": "Escolha um JPEG, PNG, GIF ou vídeo compatível no aparelho. Limite de 32 MiB antes e depois da conversão.",
     "lost": "Broche desconectado."
   },
   "ru": {
@@ -178,7 +178,7 @@
     "invalid": "Неверный код значка.",
     "noAck": "Нет подтверждения. Проверьте значок перед повторной отправкой.",
     "busy": "Сначала завершите текущее подключение.",
-    "photo": "Выберите на телефоне JPEG или PNG до 32 МиБ.",
+    "photo": "Выберите на телефоне JPEG, PNG, GIF или поддерживаемое видео. До и после конвертации размер не должен превышать 32 МиБ.",
     "lost": "Значок отключён."
   },
   "th": {
@@ -191,7 +191,7 @@
     "invalid": "รหัสเข็มกลัดไม่ถูกต้อง",
     "noAck": "ยังไม่ได้รับการยืนยัน โปรดตรวจสอบเข็มกลัดก่อนส่งใหม่",
     "busy": "โปรดปิดการเชื่อมต่อปัจจุบันก่อน",
-    "photo": "เลือก JPEG หรือ PNG ในเครื่องขนาดไม่เกิน 32 MiB",
+    "photo": "เลือก JPEG, PNG, GIF หรือวิดีโอที่รองรับจากโทรศัพท์ ขนาดก่อนและหลังแปลงต้องไม่เกิน 32 MiB",
     "lost": "เข็มกลัดถูกตัดการเชื่อมต่อ"
   },
   "tr": {
@@ -204,7 +204,7 @@
     "invalid": "Geçersiz rozet kodu.",
     "noAck": "Onay alınamadı. Tekrar denemeden önce rozeti kontrol et.",
     "busy": "Önce mevcut bağlantıyı kapat.",
-    "photo": "Telefondan en fazla 32 MiB boyutunda JPEG veya PNG seç.",
+    "photo": "Telefondan JPEG, PNG, GIF veya desteklenen bir video seçin. Dönüştürme öncesi ve sonrasında en fazla 32 MiB.",
     "lost": "Rozet bağlantısı kesildi."
   },
   "vi": {
@@ -217,7 +217,7 @@
     "invalid": "Mã huy hiệu không hợp lệ.",
     "noAck": "Chưa có xác nhận. Kiểm tra huy hiệu trước khi gửi lại.",
     "busy": "Hãy đóng kết nối hiện tại trước.",
-    "photo": "Chọn ảnh JPEG hoặc PNG tối đa 32 MiB trên máy.",
+    "photo": "Chọn JPEG, PNG, GIF hoặc video được hỗ trợ trên điện thoại. Tối đa 32 MiB cả trước và sau khi chuyển đổi.",
     "lost": "Đã ngắt kết nối huy hiệu."
   },
   "zh-Hant": {
@@ -230,7 +230,7 @@
     "invalid": "徽章配對碼無效。",
     "noAck": "未收到確認，請先查看徽章再試一次。",
     "busy": "請先結束目前的連線。",
-    "photo": "請選擇不超過 32 MiB 的本機 JPEG 或 PNG 圖片。",
+    "photo": "請選擇本機 JPEG、PNG、GIF 或可解碼的影片。來源檔案與轉換結果皆不可超過 32 MiB。",
     "lost": "徽章已中斷連線。"
   },
   "zh": {
@@ -243,7 +243,7 @@
     "invalid": "徽章配对码无效。",
     "noAck": "未收到确认，请先查看徽章再重试。",
     "busy": "请先结束当前连接。",
-    "photo": "请选择不超过 32 MiB 的本地 JPEG 或 PNG 图片。",
+    "photo": "请选择本地 JPEG、PNG、GIF 或可解码的视频。源文件和转换结果均不能超过 32 MiB。",
     "lost": "徽章已断开连接。"
   }
 }

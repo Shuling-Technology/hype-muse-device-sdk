@@ -88,6 +88,42 @@ void main() {
       expect(() => badge.jpeg[0] = 0, throwsUnsupportedError);
     },
   );
+  test(
+    'motion keeps the original, never sends the preview and waits for ACK',
+    () async {
+      final poster = img.encodeJpg(img.Image(width: 360, height: 360));
+      final calls = <String>[];
+      final ack = Completer<bool>();
+      final writing = Completer<void>();
+      final source = Uint8List.fromList('GIF89a-animated'.codeUnits);
+      final expected = Uint8List.fromList(source);
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call.method);
+        if (call.method == 'motionPoster') return poster;
+        if (call.method == 'connect') await notifyReady();
+        if (call.method == 'sendMotion') {
+          expect(call.arguments['mediaBytes'], expected);
+          expect(call.arguments['jpegBytes'], isNull);
+          expect(call.arguments['address'], 'ios-badge-uuid');
+          writing.complete();
+          return ack.future;
+        }
+        return true;
+      });
+      final art = await BadgeArtwork.prepare(source);
+      source[0] = 0;
+      expect(art.isMotion, isTrue);
+      expect(art.jpeg, poster);
+      expect(calls, ['motionPoster']);
+      final transfer = device.send(artwork: art, device: target);
+      await writing.future;
+      expect(calls, ['motionPoster', 'connect', 'sendMotion']);
+      ack.complete(true);
+      await transfer;
+      expect(calls.last, 'disconnect');
+    },
+  );
+
   test('bad files fail before pairing', () async {
     await expectLater(
       BadgeArtwork.prepare(Uint8List(0)),

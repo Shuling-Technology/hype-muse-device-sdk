@@ -51,10 +51,21 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
   Future<void> _initial(Uint8List data) async {
     try {
       final item = Artwork.memory(await BadgeArtwork.prepare(data));
-      if (mounted) setState(() => _art.insert(0, item));
+      if (mounted) setState(() => _insert(item));
     } on Exception {
       if (mounted) _notice(context.badge('photo'));
     }
+  }
+
+  void _insert(Artwork item) {
+    _art.insert(0, item);
+    var retained = 0;
+    _art.removeWhere((entry) {
+      final size = entry.prepared?.mediaBytes?.length;
+      if (size == null) return false;
+      retained += size;
+      return retained > 64 * 1024 * 1024;
+    });
   }
 
   Future<void> _restore() async {
@@ -119,7 +130,7 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
     try {
       final item = await Artwork.pick(persist: widget.persistImports);
       if (!mounted || item == null) return;
-      setState(() => _art.insert(0, item));
+      setState(() => _insert(item));
       if (_scroll.hasClients) _scroll.jumpTo(0);
     } on FormatException {
       if (mounted) _notice(context.badge('photo'));
@@ -289,14 +300,31 @@ class _BadgeDevicePageState extends State<BadgeDevicePage> {
             child: Padding(
               padding: const EdgeInsets.all(4),
               child: ClipOval(
-                child: Image(
-                  image: ResizeImage.resizeIfNeeded(280, null, item.thumbnail),
-                  fit: BoxFit.cover,
-                  excludeFromSemantics: true,
-                  errorBuilder: (_, _, _) => const Icon(
-                    Icons.broken_image_outlined,
-                    color: Colors.white38,
-                  ),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image(
+                      image: ResizeImage.resizeIfNeeded(
+                        280,
+                        null,
+                        item.thumbnail,
+                      ),
+                      fit: BoxFit.cover,
+                      excludeFromSemantics: true,
+                      errorBuilder: (_, _, _) => const Icon(
+                        Icons.broken_image_outlined,
+                        color: Colors.white38,
+                      ),
+                    ),
+                    if (item.isMotion)
+                      const Center(
+                        child: Icon(
+                          Icons.play_circle_fill,
+                          color: Colors.white,
+                          shadows: [Shadow(blurRadius: 4)],
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ),

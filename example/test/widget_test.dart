@@ -145,7 +145,7 @@ void main() {
     );
     await hero(null, null);
     expect(find.text('Connected'), findsOneWidget);
-    expect(find.text('Tap an image to send'), findsOneWidget);
+    expect(find.text('Tap artwork to send'), findsOneWidget);
     await hero(null, .5);
     expect(find.text('Sending · 50%'), findsOneWidget);
     expect(find.text('Saved to badge'), findsNothing);

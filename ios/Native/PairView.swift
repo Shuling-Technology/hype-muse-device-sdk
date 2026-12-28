@@ -13,10 +13,15 @@ struct PhotoPicker: UIViewControllerRepresentable {
         done(nil)
         return
       }
-      let id =
-        item.hasItemConformingToTypeIdentifier(UTType.png.identifier)
-        ? UTType.png.identifier : UTType.jpeg.identifier
-      item.loadDataRepresentation(forTypeIdentifier: id) { data, _ in
+      let type = [UTType.gif, .movie, .png, .jpeg].first {
+        item.hasItemConformingToTypeIdentifier($0.identifier)
+      } ?? .jpeg
+      item.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
+        let data = url.flatMap { file -> Data? in
+          guard let size = try? file.resourceValues(forKeys: [.fileSizeKey]).fileSize,
+                size > 0, size <= BadgePhoto.maxBytes else { return nil }
+          return try? Data(contentsOf: file)
+        }
         DispatchQueue.main.async { self.done(data ?? Data()) }
       }
     }
@@ -24,9 +29,9 @@ struct PhotoPicker: UIViewControllerRepresentable {
   func makeCoordinator() -> Delegate { Delegate(done) }
   func makeUIViewController(context: Context) -> PHPickerViewController {
     var cfg = PHPickerConfiguration()
-    cfg.filter = .images
+    cfg.filter = .any(of: [.images, .videos])
     cfg.selectionLimit = 1
-    cfg.preferredAssetRepresentationMode = .compatible
+    cfg.preferredAssetRepresentationMode = .current
     let picker = PHPickerViewController(configuration: cfg)
     picker.delegate = context.coordinator
     return picker

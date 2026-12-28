@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">OK</string>
     <string name="hm_original" formatted="false">L’original et les copies sur le badge seront conservés.</string>
     <string name="hm_pair" formatted="false">Connecter le badge</string>
-    <string name="hm_photo" formatted="false">Choisissez un JPEG ou PNG local de 32 Mio maximum.</string>
+    <string name="hm_photo" formatted="false">Choisissez un JPEG, PNG, GIF ou une vidéo compatible sur le téléphone. Limite de 32 Mio avant et après conversion.</string>
     <string name="hm_point" formatted="false">Visez le QR code de l’appareil avec la caméra</string>
     <string name="hm_preview" formatted="false">Aperçu</string>
     <string name="hm_remove" formatted="false">Retirer</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">Envoyer au badge</string>
     <string name="hm_sending" formatted="false">Envoi…</string>
     <string name="hm_shop" formatted="false">Acheter un Pixel Badge</string>
-    <string name="hm_tap" formatted="false">Touchez une image pour l’envoyer</string>
+    <string name="hm_tap" formatted="false">Touchez une création pour l’envoyer</string>
     <string name="hm_wear" formatted="false">Portez votre œuvre préférée</string>
 </resources>

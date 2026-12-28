@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">ตกลง</string>
     <string name="hm_original" formatted="false">รูปต้นฉบับและสำเนาบนเข็มกลัดจะยังอยู่</string>
     <string name="hm_pair" formatted="false">เชื่อมต่อเข็มกลัด</string>
-    <string name="hm_photo" formatted="false">เลือก JPEG หรือ PNG ในเครื่องขนาดไม่เกิน 32 MiB</string>
+    <string name="hm_photo" formatted="false">เลือก JPEG, PNG, GIF หรือวิดีโอที่รองรับจากโทรศัพท์ ขนาดก่อนและหลังแปลงต้องไม่เกิน 32 MiB</string>
     <string name="hm_point" formatted="false">หันกล้องไปที่ QR Code บนอุปกรณ์</string>
     <string name="hm_preview" formatted="false">ดูตัวอย่าง</string>
     <string name="hm_remove" formatted="false">ลบ</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">ส่งไปยังเข็มกลัด</string>
     <string name="hm_sending" formatted="false">กำลังส่ง…</string>
     <string name="hm_shop" formatted="false">ซื้อ Pixel Badge</string>
-    <string name="hm_tap" formatted="false">แตะรูปภาพเพื่อส่ง</string>
+    <string name="hm_tap" formatted="false">แตะผลงานเพื่อส่ง</string>
     <string name="hm_wear" formatted="false">สวมใส่ผลงานที่คุณชอบ</string>
 </resources>

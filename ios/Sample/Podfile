@@ -1,3 +1,4 @@
+require_relative '../prepare_media'
 platform :ios, '15.0'
 use_frameworks! :linkage => :static
 project 'BadgeSwift.xcodeproj'

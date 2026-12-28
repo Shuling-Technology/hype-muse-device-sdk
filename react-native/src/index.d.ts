@@ -1,6 +1,6 @@
 export type BadgeState = 'idle' | 'connecting' | 'ready' | 'writing';
 export interface DeviceOptions {
-  /** Local JPEG or PNG bytes as padded Base64, no data URI. */
+  /** Local JPEG, PNG, GIF or video bytes as padded Base64, no data URI. */
   imageBase64?: string;
   /** Public campaign identifier. Never pass user information. */
   partner?: string;

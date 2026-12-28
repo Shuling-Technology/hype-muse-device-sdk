@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">Tamam</string>
     <string name="hm_original" formatted="false">Orijinal ve rozetteki kopyalar korunur.</string>
     <string name="hm_pair" formatted="false">Rozete bağlan</string>
-    <string name="hm_photo" formatted="false">Telefondan en fazla 32 MiB boyutunda JPEG veya PNG seç.</string>
+    <string name="hm_photo" formatted="false">Telefondan JPEG, PNG, GIF veya desteklenen bir video seçin. Dönüştürme öncesi ve sonrasında en fazla 32 MiB.</string>
     <string name="hm_point" formatted="false">Kamerayı cihazdaki QR koduna doğrult</string>
     <string name="hm_preview" formatted="false">Önizleme</string>
     <string name="hm_remove" formatted="false">Kaldır</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">Rozete gönder</string>
     <string name="hm_sending" formatted="false">Gönderiliyor…</string>
     <string name="hm_shop" formatted="false">Pixel Badge satın al</string>
-    <string name="hm_tap" formatted="false">Göndermek için görsele dokun</string>
+    <string name="hm_tap" formatted="false">Göndermek için esere dokunun</string>
     <string name="hm_wear" formatted="false">Sevdiğin eseri üzerinde taşı</string>
 </resources>

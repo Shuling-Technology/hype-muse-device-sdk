@@ -198,11 +198,14 @@ final class BadgeSession {
     try {
       _notify(BadgeStage.writing, 0);
       final saved = await HypeMuseDevice._channel
-          .invokeMethod<bool>('sendPhoto', {
+          .invokeMethod<bool>(artwork.isMotion ? 'sendMotion' : 'sendPhoto', {
             'address': _target,
-            'jpegBytes': artwork.jpeg,
+            if (artwork.isMotion)
+              'mediaBytes': artwork.mediaBytes
+            else
+              'jpegBytes': artwork.jpeg,
           })
-          .timeout(const Duration(minutes: 2));
+          .timeout(Duration(minutes: artwork.isMotion ? 15 : 2));
       if (saved != true || !connected) {
         throw PlatformException(
           code: 'UNCONFIRMED',

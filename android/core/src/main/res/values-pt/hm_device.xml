@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">OK</string>
     <string name="hm_original" formatted="false">O original e as cópias no broche serão mantidos.</string>
     <string name="hm_pair" formatted="false">Conectar broche</string>
-    <string name="hm_photo" formatted="false">Escolha um JPEG ou PNG local de até 32 MiB.</string>
+    <string name="hm_photo" formatted="false">Escolha um JPEG, PNG, GIF ou vídeo compatível no aparelho. Limite de 32 MiB antes e depois da conversão.</string>
     <string name="hm_point" formatted="false">Aponte a câmera para o código QR do dispositivo</string>
     <string name="hm_preview" formatted="false">Prévia da arte</string>
     <string name="hm_remove" formatted="false">Remover</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">Enviar para o broche</string>
     <string name="hm_sending" formatted="false">Enviando…</string>
     <string name="hm_shop" formatted="false">Comprar Pixel Badge</string>
-    <string name="hm_tap" formatted="false">Toque na imagem para enviar</string>
+    <string name="hm_tap" formatted="false">Toque na arte para enviar</string>
     <string name="hm_wear" formatted="false">Use sua arte favorita</string>
 </resources>

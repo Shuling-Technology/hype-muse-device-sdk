@@ -85,7 +85,7 @@ class BadgeClient private constructor(private val app: Context) {
 
     private var activeSession = 0L
 
-    /** Encoded local JPEG/PNG. Decoding and cropping run off the main thread. */
+    /** Local still, GIF or video bytes. Decoding and cropping run off the main thread. */
     fun send(image: ByteArray, complete: (BadgeException?) -> Unit) =
         write(image, false, complete)
 
@@ -99,18 +99,22 @@ class BadgeClient private constructor(private val app: Context) {
         if (image.isEmpty() || image.size > BadgePhoto.MAX_BYTES)
             return complete(BadgeException("INVALID_PHOTO", "Choose an image up to 32 MiB."))
         val input = image.copyOf()
+        val motion = !prepared && BadgeMedia.isMotion(input)
         val token = ++sequence
         pending = complete
         state = State.WRITING
-        main.postDelayed(deadline, 120000)
+        main.postDelayed(deadline, if (motion) 900000L else 120000L)
         onChange?.invoke(state, 0.0)
         worker.execute {
-            val encoded = try { if (prepared) input else BadgePhoto.prepare(input) } catch (_: Exception) { null }
+            val encoded = try { if (prepared || motion) input else BadgePhoto.prepare(input) } catch (_: Exception) { null }
             main.post {
                 if (sequence != token) return@post
                 if (encoded == null) {
                     finish(BadgeException("INVALID_PHOTO", "Choose a still JPEG or PNG."))
-                } else guarded { transport!!.send(target!!, encoded, response(token, true)) }
+                } else guarded {
+                    if (motion) transport!!.sendMotion(target!!, encoded, response(token, true))
+                    else transport!!.send(target!!, encoded, response(token, true))
+                }
             }
         }
     }

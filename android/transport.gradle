@@ -13,6 +13,7 @@ if (!project.hasProperty('hypeMuseRepositoriesInSettings')) {
 }
 
 dependencies {
+    implementation 'com.antonkarpenko:ffmpeg-kit-min:3.0.0'
     implementation 'com.hypemuse.jl:bmpconvert:1.6.0-10605'
     implementation 'com.hypemuse.jl:jl_watch:1.14.0-11307'
     implementation 'com.hypemuse.jl:jl-component-lib:1.4.0-10400'

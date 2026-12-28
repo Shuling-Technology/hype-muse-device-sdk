@@ -15,6 +15,26 @@ import java.io.ByteArrayOutputStream
 @Config(sdk = [34])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class BadgeTest {
+    @Test fun validatesTheDeviceStreamBeforeBluetooth() {
+        assertTrue(BadgeMedia.isMotion("GIF89a".toByteArray()))
+        assertTrue(BadgeMedia.isMotion(byteArrayOf(0,0,0,18,102,116,121,112)))
+        assertFalse(BadgeMedia.isMotion(byteArrayOf(-1,-40,-1,0,0,0)))
+        val b = java.nio.ByteBuffer.allocate(144).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        b.put("RIFF".toByteArray()).putInt(992).put("AVI ".toByteArray())
+        b.position(24)
+        b.put("avih".toByteArray())
+        b.putInt(48,15).putInt(56,1).putInt(64,360).putInt(68,360)
+        b.position(108)
+        b.put("vidsMJPG".toByteArray())
+        b.putInt(128,1).putInt(132,15).putInt(140,15)
+        assertTrue(BadgeMedia.validClip(b.array(), 1000L))
+        assertFalse(BadgeMedia.validClip(b.array(), 999L))
+        b.putInt(132,30)
+        assertFalse(BadgeMedia.validClip(b.array(), 1000L))
+        b.putInt(132,15).putInt(56,2)
+        assertFalse(BadgeMedia.validClip(b.array(), 1000L))
+    }
+
     @Test fun resolvesDeviceLabelsAndArabicDirection() {
         val app = org.robolectric.RuntimeEnvironment.getApplication()
         fun local(tag: String): android.content.Context {

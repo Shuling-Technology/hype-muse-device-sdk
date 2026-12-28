@@ -33,7 +33,7 @@
     <string name="hm_ok" formatted="false">ठीक है</string>
     <string name="hm_original" formatted="false">मूल तस्वीर और बैज की प्रतियाँ सुरक्षित रहेंगी।</string>
     <string name="hm_pair" formatted="false">बैज कनेक्ट करें</string>
-    <string name="hm_photo" formatted="false">फ़ोन से 32 MiB तक की JPEG या PNG चुनें।</string>
+    <string name="hm_photo" formatted="false">फ़ोन पर JPEG, PNG, GIF या समर्थित वीडियो चुनें। रूपांतरण से पहले और बाद में आकार 32 MiB तक हो सकता है।</string>
     <string name="hm_point" formatted="false">कैमरा डिवाइस के QR कोड पर रखें</string>
     <string name="hm_preview" formatted="false">पूर्वावलोकन</string>
     <string name="hm_remove" formatted="false">हटाएँ</string>
@@ -45,6 +45,6 @@
     <string name="hm_send" formatted="false">बैज पर भेजें</string>
     <string name="hm_sending" formatted="false">भेज रहे हैं…</string>
     <string name="hm_shop" formatted="false">Pixel Badge खरीदें</string>
-    <string name="hm_tap" formatted="false">भेजने के लिए तस्वीर पर टैप करें</string>
+    <string name="hm_tap" formatted="false">भेजने के लिए रचना पर टैप करें</string>
     <string name="hm_wear" formatted="false">अपनी पसंद की कला पहनें</string>
 </resources>

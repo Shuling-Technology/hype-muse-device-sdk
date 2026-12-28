@@ -1,5 +1,6 @@
 import HypeMuse
 import UIKit
+import ImageIO
 import XCTest
 
 final class BadgeTests: XCTestCase {
@@ -56,5 +57,30 @@ final class BadgeTests: XCTestCase {
     XCTAssertEqual(decoded.height, 360)
     XCTAssertTrue(HMBTransport.validPhoto(data))
     XCTAssertThrowsError(try BadgePhoto.prepare(Data([1, 2, 3])))
+  }
+
+  func testLocalGifAndVideo() throws {
+    let source = NSMutableData()
+    let gif = try XCTUnwrap(CGImageDestinationCreateWithData(source, "com.compuserve.gif" as CFString, 2, nil))
+    for color in [UIColor.blue, UIColor.orange] {
+      let image = UIGraphicsImageRenderer(size: CGSize(width: 48, height: 28)).image { c in
+        color.setFill()
+        c.fill(CGRect(x: 0, y: 0, width: 48, height: 28))
+      }
+      CGImageDestinationAddImage(gif, try XCTUnwrap(image.cgImage),
+        [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFDelayTime: 0.5]] as CFDictionary)
+    }
+    XCTAssertTrue(CGImageDestinationFinalize(gif))
+    let animation = source as Data
+    let frame = try XCTUnwrap(HMBMedia.render(animation, poster: true))
+    XCTAssertEqual(UIImage(data: frame)?.cgImage?.width, 360)
+    let clip = try XCTUnwrap(HMBMedia.render(animation, poster: false))
+    XCTAssertTrue(HMBMedia.validClip(clip))
+    XCTAssertEqual(clip[48], 15)
+    let again = try XCTUnwrap(HMBMedia.render(clip, poster: false))
+    XCTAssertTrue(HMBMedia.validClip(again))
+    XCTAssertFalse(HMBMedia.validClip(clip.dropLast()))
+    XCTAssertNil(HMBMedia.render(Data("GIF89abad".utf8), poster: false))
+    XCTAssertNil(HMBMedia.render(Data("#EXTM3U\nhttps://example.invalid/x.ts".utf8), poster: true))
   }
 }
