@@ -1,12 +1,14 @@
 # Hype Muse Device SDK
 
-**Partner integration preview · v0.3.0** · [Hardware checklist](docs/acceptance.md) · [Vendor terms](docs/vendor.md)
+Hype Muse Device SDK adds **Send to Pixel Badge** to iOS and Android apps built with Swift, Kotlin, React Native, or Flutter.
 
-### Integration guides
+> **Partner integration preview (v0.3.0).** Use and distribution require an agreement with Shuling Technology. Contact: [zhiyuren@hype-muse.com](mailto:zhiyuren@hype-muse.com). See the [license](LICENSE).
 
-[English (US)](README.md) · [English (UK)](docs/guides/en-GB.md) · [简体中文](docs/zh-CN.md) · [繁體中文](docs/guides/zh-Hant.md) · [日本語](docs/guides/ja.md) · [한국어](docs/guides/ko.md) · [Español](docs/guides/es.md) · [Français](docs/guides/fr.md) · [Deutsch](docs/guides/de.md) · [Italiano](docs/guides/it.md) · [Português](docs/guides/pt.md) · [العربية](docs/guides/ar.md) · [हिन्दी](docs/guides/hi.md) · [বাংলা](docs/guides/bn.md) · [Bahasa Indonesia](docs/guides/id.md) · [Русский](docs/guides/ru.md) · [ไทย](docs/guides/th.md) · [Türkçe](docs/guides/tr.md) · [Tiếng Việt](docs/guides/vi.md)
+[Hardware checklist](docs/acceptance.md) · [Vendor terms](docs/vendor.md) · [Changelog](CHANGELOG.md) · [Integration guides in 19 locale variants](#integration-guides)
 
-Add **Send to Pixel Badge** to a creative app. Pass a local photo, GIF or video, let the customer pick their badge, and deliver the artwork over Bluetooth. The partner controls navigation. The optional [product link](https://hype-muse.com/product/pixel-badge/) opens on a user tap.
+Pass a local photo, GIF or video, let the customer pick their badge, and deliver the artwork over Bluetooth. The partner controls navigation. The optional [product link](https://hype-muse.com/product/pixel-badge/) opens on a user tap.
+
+## Platforms
 
 | Host | Full Device screen | Headless | Sample |
 | --- | --- | --- | --- |
@@ -16,6 +18,58 @@ Add **Send to Pixel Badge** to a creative app. Pass a local photo, GIF or video,
 | [Flutter](#flutter) | `BadgeDevicePage` | `HypeMuseDevice.instance` | [Flutter](example) |
 
 The Device screen includes a round preview, local gallery, QR or manual pairing, connection and write status, a store link and a fixed Connect / Disconnect button. Headless mode leaves the UI to the host. Platform permission dialogs can still appear.
+
+## Quickstart
+
+From your host project's root, clone the SDK:
+
+```sh
+git clone --branch v0.3.0 https://github.com/Shuling-Technology/hype-muse-device-sdk.git vendor/hype-muse-device-sdk
+```
+
+Then complete the native setup for your target platforms and open the built-in Device screen or use the headless API:
+
+| Platform | Native setup | Integration code |
+| --- | --- | --- |
+| Swift | [iOS setup](#ios-setup) | [Swift integration](#swift) |
+| Kotlin | [Android setup](#android-setup) | [Kotlin integration](#kotlin) |
+| React Native | [iOS setup](#ios-setup) and [Android setup](#android-setup) | [React Native integration](#react-native) |
+| Flutter | [iOS setup](#ios-setup) and [Android setup](#android-setup) | [Flutter integration](#flutter) |
+
+For Flutter, add the package to your host's `pubspec.yaml` and run `flutter pub get`:
+
+```yaml
+dependencies:
+  hype_muse_device:
+    path: vendor/hype-muse-device-sdk
+```
+
+After completing the [iOS](#ios-setup) and [Android](#android-setup) steps for your targets, open the Device screen with a local file's bytes:
+
+```dart
+import 'package:hype_muse_device/hype_muse_device.dart';
+
+await Navigator.of(context).push(MaterialPageRoute<void>(
+  builder: (_) => BadgeDevicePage(imageBytes: exportedBytes, partner: 'studio'),
+));
+```
+
+Replace `exportedBytes` with the local photo, GIF or video data. Test delivery on a physical phone with a Pixel Badge.
+
+To try the bundled samples, work from the SDK checkout itself:
+
+- **Swift:** `cd ios/Sample && pod install && open BadgeSwift.xcworkspace`, then select your own signing team for hardware.
+- **Kotlin:** Open `android/` in Android Studio, or run `cd android && gradle :demo:assembleDebug :hypeMuseCore:testDebugUnitTest`.
+- **React Native:** See the [example component](react-native/example/App.tsx) and [React Native setup](#react-native).
+- **Flutter:** Run `flutter pub get && flutter test`, then `cd example && flutter test && flutter run`.
+
+### Contents
+
+- [Send a GIF or video](#send-a-gif-or-video)
+- [Languages and media](#languages-and-media)
+- [Integration contract](#integration-contract): [iOS setup](#ios-setup), [Android setup](#android-setup)
+- [Swift](#swift) · [Kotlin](#kotlin) · [React Native](#react-native) · [Flutter](#flutter)
+- [Integration guides](#integration-guides) · [Maintaining translations](#maintaining-translations) · [Before distribution](#before-distribution)
 
 ## Send a GIF or video
 
@@ -51,7 +105,7 @@ The same command accepts a GIF as input. Partners do not need to run this comman
 
 ## Languages and media
 
-The Device screen supports 19 locale options, including both Chinese scripts and US and UK English. The guides above cover built-in and headless integration. Pick the host language before opening Device. An unsupported locale falls back to English.
+The Device screen supports 19 locale options, including both Chinese scripts and US and UK English. The guides under [Integration guides](#integration-guides) cover built-in and headless integration. Pick the host language before opening Device. An unsupported locale falls back to English.
 
 - SwiftUI follows the environment locale. For UIKit or React Native, enable the supported languages in the iOS target. Adapt the [localized permission descriptions](ios/InfoPlist.xcstrings) to the host app. The host controls system prompts.
 - Android uses the app configuration. Keep the SDK languages when filtering app resources and enable `android:supportsRtl="true"` for Arabic.
@@ -227,6 +281,10 @@ await HypeMuseDevice.instance.send(
 ```
 
 For a batch, use `final session = await HypeMuseDevice.instance.connect(target)`, await each `session.send(artwork)` and `await session.disconnect()` in `finally`. Run `flutter pub get && flutter test` at the root, then `cd example && flutter test && flutter run`.
+
+### Integration guides
+
+[English (US)](README.md) · [English (UK)](docs/guides/en-GB.md) · [简体中文](docs/zh-CN.md) · [繁體中文](docs/guides/zh-Hant.md) · [日本語](docs/guides/ja.md) · [한국어](docs/guides/ko.md) · [Español](docs/guides/es.md) · [Français](docs/guides/fr.md) · [Deutsch](docs/guides/de.md) · [Italiano](docs/guides/it.md) · [Português](docs/guides/pt.md) · [العربية](docs/guides/ar.md) · [हिन्दी](docs/guides/hi.md) · [বাংলা](docs/guides/bn.md) · [Bahasa Indonesia](docs/guides/id.md) · [Русский](docs/guides/ru.md) · [ไทย](docs/guides/th.md) · [Türkçe](docs/guides/tr.md) · [Tiếng Việt](docs/guides/vi.md)
 
 ## Maintaining translations
 
